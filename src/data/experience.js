@@ -2,8 +2,8 @@ export const experience = [
   {
     id: 'gt-solve',
     org: 'GT Solve Private Limited',
-    role: 'Project Intern — Engineering Team',
-    duration: '23 Jun – 30 Sep 2026',
+    role: 'Project Intern, Engineering Team',
+    duration: '23 Jun to 30 Sep 2026',
     place: 'Chennai',
     domain: 'EV components · Wire-harness design',
     summary:
@@ -22,11 +22,11 @@ export const experience = [
     id: 'skyline',
     org: 'Skyline Space India Pvt. Ltd.',
     role: 'CubeSat Structures Intern (Project Trainee)',
-    duration: '21 Feb – 21 Mar 2026',
+    duration: '21 Feb to 21 Mar 2026',
     place: 'Coimbatore',
     domain: 'Aerospace structures · CubeSats',
     summary:
-      'Modelled 1U–3U CubeSat structures in SolidWorks and reviewed static and buckling FEA workflows for launch-load structural needs.',
+      'Modelled 1U to 3U CubeSat structures in SolidWorks and reviewed static and buckling FEA workflows for launch-load structural needs.',
     points: [
       'Modelled a 1U CubeSat enclosure with cut-outs, mounting bosses and internal modules following CDS Rev. 14.1.',
       'Studied 2U/3U scaling, load paths, Al 6061/7075 alloys and fastener interfaces.',
@@ -44,11 +44,11 @@ export const experience = [
     place: 'B.S. Abdur Rahman Crescent Institute',
     domain: 'Student leadership',
     summary:
-      'Leads student section activities and professional engagement; coordinates technical symposiums, conferences and student–academic–industry events as Events Head & Coordinator.',
+      'Leads student section activities and professional engagement; coordinates technical symposiums, conferences and student, academic and industry events as Events Head & Coordinator.',
     points: [
       'Represents the ASME student section and leads technical teams.',
       'Organised symposiums such as Industrix and the International Conference (ICNGMS26) and delivered the student-representative address.',
-      'Competes in section events as well — 1st place in the ASME Hovercraft Racing Competition (Mar 2024).',
+      'Competes in section events as well, 1st place in the ASME Hovercraft Racing Competition (Mar 2024).',
     ],
     skills: ['leadership', 'communication', 'team-coordination', 'time-management'],
     certificate: 17,
@@ -57,8 +57,8 @@ export const experience = [
   {
     id: 'hyundai',
     org: 'Hyundai Motor India Ltd.',
-    role: 'Industrial Engineering Intern — Assembly Shop #2',
-    duration: '23 Jun – 9 Jul 2025',
+    role: 'Industrial Engineering Intern, Assembly Shop #2',
+    duration: '23 Jun to 9 Jul 2025',
     place: 'Sriperumbudur',
     domain: 'Automotive ergonomics',
     summary:
@@ -80,7 +80,7 @@ export const experience = [
     place: 'Self-paced programme',
     domain: 'Engineering drawing',
     summary: 'Completed the self-paced AutoCAD with MATLAB programme with Grade A+; major project on orthographic projection and solid modelling.',
-    points: ['Grade A+ — certificate ID AC24-RNC0-7056.', 'Major project covered orthographic projections, dimensioning and GD&T-aware solid modelling.'],
+    points: ['Grade A+, certificate ID AC24-RNC0-7056.', 'Major project covered orthographic projections, dimensioning and GD&T-aware solid modelling.'],
     skills: ['autocad', 'matlab', 'gdt'],
     certificate: 16,
     projects: [],

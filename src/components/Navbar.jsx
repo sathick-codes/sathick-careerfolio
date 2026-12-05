@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { FileText } from 'lucide-react'
+import { contact } from '../data/contact'
 import { AnimatePresence, motion } from 'framer-motion'
 import { GearPair } from './Gears'
 import { personal } from '../data/personal'
@@ -12,15 +14,16 @@ export const navItems = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/certifications', label: 'Certifications' },
   { to: '/experience', label: 'Experience' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/#contact', label: 'Contact', hash: true },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+  const onContact = pathname === '/' && hash === '#contact'
 
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => setOpen(false), [pathname, hash])
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 12)
     on()
@@ -37,17 +40,21 @@ export default function Navbar() {
   return (
     <header className={`nav ${solid || open ? 'nav--solid' : ''}`}>
       <div className="nav__inner">
-        <Link to="/" className="nav__brand" aria-label="Sathick A.S — home">
-          <img src="/assets/logos/mainlogo.webp" alt="" width="34" height="34" />
-          <span>{personal.name}</span>
+        <Link to="/" className="nav__brand" aria-label="Sathick A.S, home">
+          <img src="/favicon.png" alt="Sathick A.S" width="44" height="44" />
         </Link>
 
         <nav className="nav__links" aria-label="Primary">
-          {navItems.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav__link ${isActive ? 'is-active' : ''}`}>
-              {n.label}
-            </NavLink>
-          ))}
+          {navItems.map((n) =>
+            n.hash ? (
+              <Link key={n.to} to={n.to} className={`nav__link ${onContact ? 'is-active' : ''}`}>{n.label}</Link>
+            ) : (
+              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav__link ${isActive && !(n.end && onContact) ? 'is-active' : ''}`}>
+                {n.label}
+              </NavLink>
+            ),
+          )}
+          <a className="nav__resume" href={contact.resume} target="_blank" rel="noreferrer"><FileText size={15} /> Resume</a>
         </nav>
 
         <button
@@ -67,12 +74,17 @@ export default function Navbar() {
             <ul>
               {navItems.map((n, i) => (
                 <motion.li key={n.to} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * i + 0.1 }}>
-                  <NavLink to={n.to} end={n.end} className={({ isActive }) => `nav__sheetlink ${isActive ? 'is-active' : ''}`}>
-                    <span className="nav__idx">{String(i + 1).padStart(2, '0')}</span>
-                    {n.label}
-                  </NavLink>
+                  {n.hash ? (
+                    <Link to={n.to} className={`nav__sheetlink ${onContact ? 'is-active' : ''}`}><span className="nav__idx">{String(i + 1).padStart(2, '0')}</span>{n.label}</Link>
+                  ) : (
+                    <NavLink to={n.to} end={n.end} className={({ isActive }) => `nav__sheetlink ${isActive && !(n.end && onContact) ? 'is-active' : ''}`}>
+                      <span className="nav__idx">{String(i + 1).padStart(2, '0')}</span>
+                      {n.label}
+                    </NavLink>
+                  )}
                 </motion.li>
               ))}
+              <li><a className="nav__sheetlink" href={contact.resume} target="_blank" rel="noreferrer"><span className="nav__idx">09</span>Resume</a></li>
             </ul>
           </motion.nav>
         )}

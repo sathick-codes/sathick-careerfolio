@@ -21,7 +21,7 @@ export default function Footer() {
           <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
         </div>
       </div>
-      <p className="footer__copy">© {new Date().getFullYear()} {personal.name}. Built with React & Vite.</p>
+      <p className="footer__copy">© 2026 {personal.name} &nbsp;|&nbsp; Last updated: {personal.lastUpdated}</p>
     </footer>
   )
 }

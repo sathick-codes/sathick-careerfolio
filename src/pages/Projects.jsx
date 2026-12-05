@@ -7,7 +7,7 @@ import { projects } from '../data/projects'
 export default function Projects() {
   return (
     <PageShell title="Projects">
-      <PageHead kicker="Projects" title="Engineering projects" lead="Competition entries, course projects and self-driven prototypes. Open a card for the full story — problem, design, analysis and my contribution." />
+      <PageHead kicker="Projects" title="Engineering projects" />
       <section className="wrap">
         <ul className="cards3">
           {projects.map((p, i) => (

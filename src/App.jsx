@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -14,12 +14,11 @@ const Skills = lazy(() => import('./pages/Skills'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Certifications = lazy(() => import('./pages/Certifications'))
 const Experience = lazy(() => import('./pages/Experience'))
-const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollTop() {
   const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => { if (!window.location.hash) window.scrollTo(0, 0) }, [pathname])
   return null
 }
 
@@ -51,7 +50,7 @@ export default function App() {
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/certifications" element={<Certifications />} />
               <Route path="/experience" element={<Experience />} />
-              <Route path="/contact" element={<Contact />} />
+              <Route path="/contact" element={<Navigate to="/#contact" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>

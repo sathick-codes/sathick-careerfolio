@@ -1,30 +1,38 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, Award, FileText, FolderKanban, GraduationCap, Image, Layers, Briefcase, User, Cpu } from 'lucide-react'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight, FileText } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import HeroHolo from '../components/HeroHolo'
-import ContactBlock from '../components/ContactBlock'
+import ContactSection from '../components/ContactSection'
 import { Reveal, SectionTitle } from '../components/ui'
 import { personal } from '../data/personal'
 import { contact } from '../data/contact'
 import { previewSkills } from '../data/skills'
 import { experience } from '../data/experience'
-import { education, learning } from '../data/education'
-import { projects } from '../data/projects'
+import { education } from '../data/education'
+import { projects, featuredProjects } from '../data/projects'
+import { certificates } from '../data/certificates'
 
-const tiles = [
-  { to: '/about', icon: User, title: 'About', text: 'Background, interests and goals' },
-  { to: '/projects', icon: FolderKanban, title: 'Projects', text: `${projects.length} engineering projects with CAD, analysis and prototypes` },
-  { to: '/skills', icon: Cpu, title: 'Skills', text: 'Interactive map of tools and strengths' },
-  { to: '/gallery', icon: Image, title: 'Gallery', text: 'Moments from events, teams and travels' },
-  { to: '/certifications', icon: Award, title: 'Certifications', text: '21 awards, courses and internships' },
-  { to: '/experience', icon: Briefcase, title: 'Experience', text: 'Internships, leadership and education' },
-]
+const internships = experience.filter((e) => e.id !== 'asme').length
 
 export default function Home() {
-  const expTop = experience.slice(0, 4)
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#contact') {
+      const t = setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 500)
+      return () => clearTimeout(t)
+    }
+  }, [hash])
+  const recent = experience[0]
+  const study = education[0]
+  const stats = [
+    { value: '9.26', label: 'CGPA' },
+    { value: internships, label: 'Internship experience' },
+    { value: projects.length, label: 'Projects' },
+    { value: certificates.length, label: 'Certifications' },
+  ]
   return (
     <PageShell title="" className="home">
-      {/* HERO */}
       <section className="hero wrap">
         <div className="hero__text">
           <p className="kicker kicker--pulse">Hello, I’m</p>
@@ -36,14 +44,13 @@ export default function Home() {
           <p className="hero__lead">{personal.intro}</p>
           <div className="hero__cta">
             <Link className="btn btn--primary" to="/projects">View projects <ArrowRight size={18} /></Link>
-            <Link className="btn" to="/contact">Contact me</Link>
+            <Link className="btn" to="/#contact">Contact me</Link>
             <a className="btn btn--ghost" href={contact.resume} target="_blank" rel="noreferrer"><FileText size={17} /> Resume</a>
           </div>
         </div>
         <div className="hero__visual"><HeroHolo /></div>
       </section>
 
-      {/* INTRO + HIGHLIGHTS */}
       <section className="wrap section">
         <Reveal>
           <div className="intro">
@@ -54,27 +61,22 @@ export default function Home() {
               <Link className="textlink" to="/about">More about me <ArrowRight size={16} /></Link>
             </div>
             <ul className="stats">
-              {personal.highlights.map((h) => (
-                <li key={h.label}>
-                  <strong>{h.value}</strong>
-                  <span>{h.label}</span>
-                  <small>{h.note}</small>
-                </li>
+              {stats.map((h) => (
+                <li key={h.label}><strong>{h.value}</strong><span>{h.label}</span></li>
               ))}
             </ul>
           </div>
         </Reveal>
       </section>
 
-      {/* SKILL PREVIEW (names + % only) */}
       <section className="wrap section">
         <Reveal>
-          <SectionTitle kicker="Skills" title="Core strengths" to="/skills" linkLabel="Explore all skills" />
+          <SectionTitle kicker="Skills" title="Core skills" to="/skills" linkLabel="View more" />
           <ul className="bars">
             {previewSkills.map((s) => (
               <li key={s.id}>
                 <Link to={`/skills?skill=${s.id}`}>
-                  <span className="bars__top"><span>{s.name}</span><b>{s.pct}%</b></span>
+                  <span className="bars__top"><span>{s.name}</span></span>
                   <span className="bars__track"><span className="bars__fill" style={{ '--p': `${s.pct}%` }} /></span>
                 </Link>
               </li>
@@ -83,69 +85,53 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* EXPLORE */}
       <section className="wrap section">
         <Reveal>
-          <SectionTitle kicker="Explore" title="Every section has its own page" />
-          <div className="tiles">
-            {tiles.map((t) => (
-              <Link key={t.to} to={t.to} className="tile">
-                <t.icon size={24} />
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
-                <ArrowRight className="tile__go" size={18} />
-              </Link>
+          <SectionTitle kicker="Projects" title="Highlighted projects" />
+          <ul className="cards3 cards3--two">
+            {featuredProjects.map((p, i) => (
+              <li key={p.id}>
+                <Link to={`/projects/${p.id}`} className="pcard" style={{ '--fd': `${6 + i}s`, '--fl': `${-i * 1.5}s` }}>
+                  <span className="pcard__img"><img src={p.cover} alt={`${p.title} cover`} loading="lazy" decoding="async" /></span>
+                  <span className="pcard__body">
+                    <span className="pcard__cat">{p.category}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.short}</p>
+                    <span className="pcard__foot"><span className="status">{p.status}</span><span className="pcard__more">View details <ArrowRight size={15} /></span></span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <div className="center" style={{ marginTop: 26 }}><Link className="btn" to="/projects">View more <ArrowRight size={17} /></Link></div>
         </Reveal>
       </section>
 
-      {/* EXPERIENCE | EDUCATION */}
       <section className="wrap section">
         <Reveal>
           <div className="duo">
             <div className="duo__col">
-              <SectionTitle kicker="Journey" title="Experience" to="/experience" linkLabel="All experience" />
+              <SectionTitle kicker="Journey" title="Experience" to="/experience" linkLabel="View more" />
               <ol className="timeline">
-                {expTop.map((e) => (
-                  <li key={e.id}>
-                    <Link to="/experience" state={{ open: e.id }}>
-                      <time>{e.duration}</time>
-                      <h3>{e.role}</h3>
-                      <p className="tl__org">{e.org}</p>
-                      <p>{e.summary}</p>
-                    </Link>
-                  </li>
-                ))}
+                <li>
+                  <Link to="/experience" state={{ open: recent.id }}>
+                    <time>{recent.duration}</time>
+                    <h3>{recent.role}</h3>
+                    <p className="tl__org">{recent.org}</p>
+                    <p>{recent.summary}</p>
+                  </Link>
+                </li>
               </ol>
             </div>
             <div className="duo__col">
-              <SectionTitle kicker="Journey" title="Education" to="/experience#education" linkLabel="Education details" />
+              <SectionTitle kicker="Journey" title="Education" to="/experience#education" linkLabel="View more" />
               <ol className="timeline">
-                {education.map((e) => (
-                  <li key={e.id}>
-                    <Link to="/experience#education">
-                      <time>{e.duration}</time>
-                      <h3>{e.degree}</h3>
-                      <p className="tl__org">{e.institution}</p>
-                      <p>{e.detail}</p>
-                    </Link>
-                  </li>
-                ))}
                 <li>
-                  <Link to="/certifications">
-                    <time>{learning.duration}</time>
-                    <h3>{learning.institution}</h3>
-                    <p className="tl__org">{learning.degree}</p>
-                    <p>{learning.detail}</p>
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about">
-                    <time>Languages</time>
-                    <h3>{personal.languages.join(' · ')}</h3>
-                    <p className="tl__org">All fluent</p>
-                    <p>Fluent in all four languages.</p>
+                  <Link to="/experience#education">
+                    <time>{study.duration}</time>
+                    <h3>{study.degree}</h3>
+                    <p className="tl__org">{study.institution}</p>
+                    <p>{study.detail}</p>
                   </Link>
                 </li>
               </ol>
@@ -154,12 +140,8 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* CONTACT */}
-      <section className="wrap section section--last">
-        <Reveal>
-          <SectionTitle kicker="Contact" title="Let’s build something together" to="/contact" linkLabel="Contact page" />
-          <ContactBlock compact />
-        </Reveal>
+      <section className="wrap section section--last" id="contact">
+        <Reveal><ContactSection /></Reveal>
       </section>
     </PageShell>
   )

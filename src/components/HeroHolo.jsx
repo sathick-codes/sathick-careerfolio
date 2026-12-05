@@ -34,7 +34,7 @@ export default function HeroHolo() {
       <div className="holo__platform" />
 
       <motion.div className="holo__group" animate={stage >= 2 ? { y: [0, -12, 0], rotate: [0, 0.5, 0] } : { y: 0, rotate: 0 }} transition={stage >= 2 ? { duration: 6.5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}>
-        {/* Hologram (H) — revealed bottom-to-top as if projected */}
+        {/* Hologram (H), revealed bottom-to-top as if projected */}
         <motion.div
           className="holo__proj"
           initial={{ clipPath: 'inset(100% 0 0 0)', opacity: 0 }}
@@ -53,7 +53,7 @@ export default function HeroHolo() {
           </>
         )}
 
-        {/* Pod (P) — flies in from the background */}
+        {/* Pod (P), flies in from the background */}
         <motion.img
           className="holo__p"
           src="/assets/hero/p.webp"

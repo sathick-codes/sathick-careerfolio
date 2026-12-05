@@ -2,11 +2,16 @@ import { useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useWidth } from '../hooks/useSize'
-import { skills } from '../data/skills'
+import { categories, skills } from '../data/skills'
+import { projectById } from '../data/projects'
+import { experience } from '../data/experience'
+import { certificates } from '../data/certificates'
+import Popover from './Popover'
+import { Chip } from './ui'
 
 const rnd = (a, b) => a + Math.random() * (b - a)
 
-// Mitchell best-candidate sampling: random, well spread, never overlapping, kept clear of the centre logo.
+// Best-candidate sampling: random, well spread, never overlapping, kept clear of the centre logo.
 export function layoutBubbles(n, W, H, r, centerR) {
   const pts = []
   const cx = W / 2, cy = H / 2
@@ -25,8 +30,28 @@ export function layoutBubbles(n, W, H, r, centerR) {
   return pts
 }
 
-/** Skill logos / word bubbles floating at random around the main S2K logo. */
-export default function SkillField({ onPick, activeCat, activeId }) {
+function SkillCard({ s }) {
+  const cat = categories.find((c) => c.id === s.cat)
+  return (
+    <div className="spanel">
+      <div className="spanel__head">
+        <span className="spanel__logo">{s.logo ? <img src={s.logo} alt="" /> : <b>{s.name.slice(0, 2)}</b>}</span>
+        <div><p className="kicker">{cat?.label}</p><h2>{s.name}</h2></div>
+      </div>
+      {s.pct != null && <div className="bars__track"><span className="bars__fill is-in" style={{ '--p': `${s.pct}%` }} /></div>}
+      <p className="spanel__lead">{s.headline}</p>
+      <ul className="ticks">{s.details.map((d) => <li key={d}>{d}</li>)}</ul>
+      <div className="chips">
+        {s.projects.map((id) => projectById[id] && <Chip key={id} to={`/projects/${id}`} tone="skill">{projectById[id].title}</Chip>)}
+        {s.experience.map((id) => { const e = experience.find((x) => x.id === id); return e && <Chip key={id} to="/experience" tone="exp">{e.org}</Chip> })}
+        {s.certs.map((n) => { const c = certificates.find((x) => x.id === n); return c && <Chip key={n} to={`/certifications?cert=${n}`} tone="cert">{c.title}</Chip> })}
+      </div>
+    </div>
+  )
+}
+
+/** Skill logos / word bubbles floating at random around the logo. */
+export default function SkillField({ onPick, activeCat, openId }) {
   const [ref, W] = useWidth()
   const mobile = W > 0 && W < 620
   const D = mobile ? 64 : W < 980 ? 78 : 88
@@ -35,40 +60,46 @@ export default function SkillField({ onPick, activeCat, activeId }) {
   const H = mobile ? Math.max(700, Math.ceil((n * (D + 30) * (D + 30) * 2.2) / Math.max(W, 320))) : W < 980 ? 700 : 640
   const seed = useRef(Math.random())
   const pts = useMemo(() => (W ? layoutBubbles(n, W, H, D / 2 + 9, centerR) : []), [W, H, D, centerR, n, seed.current])
+  const openIdx = skills.findIndex((s) => s.id === openId)
+  const open = openIdx >= 0 && pts[openIdx] ? { s: skills[openIdx], p: pts[openIdx] } : null
 
   return (
-    <div ref={ref} className="field" style={{ height: H }}>
-      <svg className="field__rings" width="100%" height="100%" aria-hidden="true">
-        {[1.45, 2.3, 3.3].map((k) => <circle key={k} cx="50%" cy="50%" r={centerR * k} />)}
-      </svg>
-      <Link to="/about" className="field__core" style={{ width: centerR * 2, height: centerR * 2 }} aria-label="About Sathick A.S">
-        <img src="/assets/logos/mainlogo.webp" alt="S2K — Sathick A.S logo" />
-        <span className="field__corehint">About me</span>
-      </Link>
-
-      {pts.map((p, i) => {
-        const s = skills[i]
-        const dim = activeCat && activeCat !== s.cat
-        return (
-          <motion.button
-            key={s.id}
-            type="button"
-            className={`bubble ${s.logo ? '' : 'bubble--word'} ${dim ? 'is-dim' : ''} ${activeId === s.id ? 'is-active' : ''}`}
-            style={{ left: p.x - D / 2, top: p.y - D / 2, width: D, height: D, '--dur': `${rnd(5.5, 9.5)}s`, '--delay': `${-rnd(0, 8)}s`, '--dx': `${rnd(-7, 7)}px`, '--dy': `${rnd(5, 11)}px` }}
-            initial={{ opacity: 0, scale: 0.3 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.15 + i * 0.05, type: 'spring', stiffness: 200, damping: 16 }}
-            onClick={() => onPick(s.id)}
-            aria-label={`${s.name}${s.pct ? ` ${s.pct}%` : ''} — show details`}
-          >
-            <span className="bubble__disc">
-              {s.logo ? <img src={s.logo} alt="" draggable="false" /> : <span className="bubble__word">{s.name}</span>}
-            </span>
-            {s.logo && <span className="bubble__name">{s.name}</span>}
-            {s.pct != null && <span className="bubble__pct">{s.pct}%</span>}
-          </motion.button>
-        )
-      })}
+    <div className="fieldwrap" ref={ref} style={{ minHeight: open ? Math.max(H, open.p.y + D / 2 + 12 + 560) : H }}>
+      <div className="field" style={{ height: H }}>
+        <svg className="field__rings" width="100%" height="100%" aria-hidden="true">
+          {[1.45, 2.3, 3.3].map((k) => <circle key={k} cx="50%" cy="50%" r={centerR * k} />)}
+        </svg>
+        <Link to="/about" className="field__core" style={{ width: centerR * 2, height: centerR * 2 }} aria-label="About Sathick A.S">
+          <img src="/favicon.png" alt="Sathick A.S logo" />
+        </Link>
+        {pts.map((p, i) => {
+          const s = skills[i]
+          const dim = activeCat && activeCat !== s.cat
+          return (
+            <motion.button
+              key={s.id}
+              type="button"
+              className={`bubble ${s.logo ? '' : 'bubble--word'} ${dim ? 'is-dim' : ''} ${openId === s.id ? 'is-active' : ''}`}
+              style={{ left: p.x - D / 2, top: p.y - D / 2, width: D, height: D, '--dur': `${rnd(5.5, 9.5)}s`, '--delay': `${-rnd(0, 8)}s`, '--dx': `${rnd(-7, 7)}px`, '--dy': `${rnd(5, 11)}px` }}
+              initial={{ opacity: 0, scale: 0.3 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.15 + i * 0.05, type: 'spring', stiffness: 200, damping: 16 }}
+              onClick={() => onPick(openId === s.id ? null : s.id)}
+              aria-label={s.name}
+            >
+              <span className="bubble__disc">
+                {s.logo ? <img src={s.logo} alt="" draggable="false" /> : <span className="bubble__word">{s.name}</span>}
+              </span>
+              {s.logo && <span className="bubble__name">{s.name}</span>}
+            </motion.button>
+          )
+        })}
+      </div>
+      {open && (
+        <Popover anchor={{ x: open.p.x, y: open.p.y + D / 2 + (open.s.logo ? 14 : 0) }} width={W} onClose={() => onPick(null)} label={open.s.name}>
+          <SkillCard s={open.s} />
+        </Popover>
+      )}
     </div>
   )
 }

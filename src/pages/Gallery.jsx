@@ -11,9 +11,11 @@ export default function Gallery() {
   const [open, setOpen] = useState(null)
   return (
     <PageShell title="Gallery">
-      <PageHead kicker="Gallery" title="Moments & milestones" lead={`${items.length} photographs from events, competitions, team work and travels. Hover to zoom, click to view full size.`} />
-      <section className="wrap wrap--wide">
-        <ScatterGallery items={items} onOpen={setOpen} />
+      <PageHead kicker="Gallery" title="Moments and milestones" />
+      <section className="wrap">
+        <div className="gbox">
+          <ScatterGallery items={items} onOpen={setOpen} />
+        </div>
       </section>
       <AnimatePresence>
         {open !== null && <Lightbox items={items.map((i) => ({ src: i.src, title: i.title }))} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}

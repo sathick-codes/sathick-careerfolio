@@ -12,9 +12,9 @@ export default function ScatterGallery({ items, onOpen }) {
   const [ref, W] = useWidth()
   const seed = useRef(Math.floor(Math.random() * 1e9))
   const mobile = W > 0 && W < 640
-  const cols = !W ? 1 : mobile ? 2 : Math.max(3, Math.min(6, Math.floor(W / 230)))
+  const cols = !W ? 1 : mobile ? 3 : Math.max(4, Math.floor(W / 135))
   const cell = W / cols
-  const cellH = Math.round(cell * (mobile ? 1.12 : 1.02))
+  const cellH = Math.round(cell * 1.05)
   const rows = Math.ceil(items.length / cols)
 
   const layout = useMemo(() => {
@@ -22,7 +22,7 @@ export default function ScatterGallery({ items, onOpen }) {
     const rand = mulberry(seed.current)
     const order = items.map((_, i) => i)
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] }
-    const pad = mobile ? 8 : 14
+    const pad = mobile ? 5 : 8
     return order.map((itemIdx, slot) => {
       const it = items[itemIdx]
       const col = slot % cols, row = Math.floor(slot / cols)
@@ -40,12 +40,12 @@ export default function ScatterGallery({ items, onOpen }) {
     })
   }, [W, cols, cell, cellH, items, mobile, rows])
 
-  const z = Math.max(1.6, Math.min(3, (W - 8) / (cell * 0.95)))
+  const z = Math.max(2, Math.min(3.4, (W - 8) / (cell * 0.95)))
   return (
-    <div ref={ref} className="scatter" style={{ height: rows * cellH }}>
+    <div ref={ref} className="scatter" style={{ height: rows * cellH + 260 }}>
       {layout.map((l) => (
         <div key={l.it.file} className="scatter__slot" style={{ left: l.x, top: l.y }}>
-          <ZoomCard src={l.it.src} title={l.it.title} w={l.w} h={l.h} ox={l.ox} oy={l.oy} z={Math.min(3, z)} delay={l.delay} dur={l.dur} amp={l.amp} fit="cover" onOpen={() => onOpen(l.itemIdx)} />
+          <ZoomCard src={l.it.src} title={l.it.title} w={l.w} h={l.h} ox={l.ox} oy={l.oy} z={z} delay={l.delay} dur={l.dur} amp={l.amp} fit="cover" onOpen={() => onOpen(l.itemIdx)} />
         </div>
       ))}
     </div>

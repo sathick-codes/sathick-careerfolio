@@ -19,14 +19,9 @@ export default function GearCursor() {
     const move = (e) => {
       if (!s.seen) { s.x = e.clientX; s.y = e.clientY; s.seen = true; el.style.opacity = 1 }
       s.tx = e.clientX; s.ty = e.clientY
-      const t = e.target
-      const hot = t && t.closest && t.closest('a,button,[role="button"],input,textarea,summary,.zoomcard')
-      s.tscale = hot ? 1.5 : 1
     }
     const leave = () => (el.style.opacity = 0)
     const enter = () => s.seen && (el.style.opacity = 1)
-    const down = () => (s.tscale = 0.8)
-    const up = () => (s.tscale = 1.2)
     const tick = () => {
       const k = reduce ? 1 : 0.28
       const px = s.x, py = s.y
@@ -42,8 +37,6 @@ export default function GearCursor() {
     window.addEventListener('pointermove', move, { passive: true })
     document.addEventListener('pointerleave', leave)
     document.addEventListener('pointerenter', enter)
-    window.addEventListener('pointerdown', down)
-    window.addEventListener('pointerup', up)
     raf = requestAnimationFrame(tick)
     return () => {
       document.documentElement.classList.remove('gear-cursor')
@@ -51,8 +44,6 @@ export default function GearCursor() {
       window.removeEventListener('pointermove', move)
       document.removeEventListener('pointerleave', leave)
       document.removeEventListener('pointerenter', enter)
-      window.removeEventListener('pointerdown', down)
-      window.removeEventListener('pointerup', up)
     }
   }, [fine, reduce])
 

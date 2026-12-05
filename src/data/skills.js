@@ -1,4 +1,4 @@
-// Skills — percentages come from the portfolio owner's own skill list.
+// Skills, percentages come from the portfolio owner's own skill list.
 // `logo: null` => displayed as a word bubble. Edit `details` to change the reveal panel text.
 const L = (n) => `/assets/logos/${n}.webp`
 
