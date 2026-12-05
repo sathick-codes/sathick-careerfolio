@@ -1,4 +1,4 @@
-// Certificates, exactly 21. Add a new entry + image in /public/assets/certificates/ to extend.
+// Certificates, 22 in total. Add a new entry + image in /public/assets/certificates/ to extend.
 const C = (n) => `/assets/certificates/cert-${String(n).padStart(2, '0')}.webp`
 const mk = (n, o) => ({ id: n, image: C(n), ...o })
 
@@ -24,4 +24,5 @@ export const certificates = [
   mk(19, { w: 1275, h: 900, title: 'Energy Mastermind, Winner', issuer: 'GreenShift · IDREA · EEE Department', date: '16 Apr 2026', type: 'Award', desc: 'Certificate of appreciation for the Energy Mastermind quiz in the GreenShift renewable-energy innovation challenge.', link: { gallery: true } }),
   mk(20, { w: 1275, h: 872, title: 'Model Mania, 1st Position', issuer: 'JETSCREECH 2026 · Dept. of Aerospace Engineering', date: '5 Feb 2026', type: 'Award', desc: 'First position in Model Mania at the national-level technical symposium.', link: null }),
   mk(21, { w: 1275, h: 879, title: 'Short Film, Runner-up', issuer: 'Recyclathon 2K25 · IDREA · EEE Department', date: '2025', type: 'Award', desc: 'Certificate of appreciation for placing in the short-film event of Recyclathon 2K25 (Trash to Tech).', link: { skill: 'ppt-video' } }),
+  mk(22, { w: 1500, h: 1061, title: 'E-Business, NPTEL Elite', issuer: 'NPTEL, IIT Kharagpur', date: 'Jul to Oct 2026', type: 'Course', desc: 'Twelve week NPTEL online course on E-Business, completed with an Elite certificate and a consolidated score of 70%.', link: null }),
 ]

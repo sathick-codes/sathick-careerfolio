@@ -1,19 +1,28 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
 import PageShell from '../components/PageShell'
-import Lightbox from '../components/Lightbox'
+import Marquee from '../components/Marquee'
 import { Chip, PageHead } from '../components/ui'
+import { usePop } from '../hooks/usePop'
 import { certificates } from '../data/certificates'
 import { projectById } from '../data/projects'
 import { experience } from '../data/experience'
 import { skillById } from '../data/skills'
 
+const groups = [
+  { id: 'membership', title: 'Memberships', types: ['Membership'] },
+  { id: 'achievements', title: 'Achievements', types: ['Award'] },
+  { id: 'internships', title: 'Internships', types: ['Internship'] },
+  { id: 'workshops', title: 'Workshops and Events', types: ['Workshop', 'Event'] },
+  { id: 'courses', title: 'Courses', types: ['Course'] },
+]
+const byAspect = (a, b) => (b.w >= b.h) - (a.w >= a.h)
+
 function CertLinks({ c }) {
   const l = c.link
   if (!l) return null
   return (
-    <div className="chips" style={{ marginTop: 10, justifyContent: 'center' }}>
+    <div className="chips" style={{ marginTop: 12 }}>
       {l.project && <Chip to={`/projects/${l.project}`} tone="skill">{projectById[l.project].title}</Chip>}
       {l.experience && <Chip to="/experience" tone="exp">{experience.find((e) => e.id === l.experience)?.org}</Chip>}
       {l.skill && <Chip to={`/skills?skill=${l.skill}`} tone="skill">{skillById[l.skill].name}</Chip>}
@@ -22,36 +31,53 @@ function CertLinks({ c }) {
   )
 }
 
+const CertCard = ({ c }) => (
+  <div className="spanel certwin">
+    <img src={c.image} alt={c.title} />
+    <h2>{c.title}</h2>
+    <p className="icard__org">{c.issuer}</p>
+    <p className="muted">{c.date}</p>
+    <p>{c.desc}</p>
+    <CertLinks c={c} />
+  </div>
+)
+
 export default function Certifications() {
   const [params, setParams] = useSearchParams()
-  const [open, setOpen] = useState(null)
-  // landscape certificates first, then portrait ones; original order kept inside each group
-  const ordered = useMemo(() => [...certificates.filter((c) => c.w >= c.h), ...certificates.filter((c) => c.w < c.h)], [])
-  const viewItems = useMemo(() => ordered.map((c) => ({ src: c.image, title: c.title, subtitle: `${c.issuer} · ${c.date}`, body: c.desc, extra: <CertLinks c={c} /> })), [ordered])
+  const pop = usePop()
+  const open = (el, c) => pop.open(el, <CertCard c={c} />, { label: c.title, maxW: 520 })
 
   useEffect(() => {
     const n = Number(params.get('cert'))
-    if (n) { const i = ordered.findIndex((c) => c.id === n); if (i >= 0) setOpen(i) }
-  }, [params, ordered])
-  const close = () => { setOpen(null); if (params.get('cert')) setParams({}, { replace: true }) }
+    const c = certificates.find((x) => x.id === n)
+    if (!c) return
+    const g = groups.find((x) => x.types.includes(c.type))
+    const t = setTimeout(() => { const el = document.getElementById(`cg-${g.id}`); if (el && pop.ref.current) pop.open(el, <CertCard c={c} />, { label: c.title, maxW: 520 }); setParams({}, { replace: true }) }, 600)
+    return () => clearTimeout(t)
+  }, [params])
 
   return (
     <PageShell title="Certifications">
       <PageHead kicker="Certifications" title={`${certificates.length} certificates`} />
-      <section className="wrap wrap--wide">
-        <ul className="certs">
-          {ordered.map((c, i) => (
-            <li key={c.id} style={{ '--dur': `${7 + (i % 4)}s`, '--delay': `${-(i % 7) * 1.1}s` }}>
-              <button type="button" onClick={() => setOpen(i)} aria-label={`Open certificate: ${c.title}`}>
-                <img src={c.image} alt={c.title} width={c.w} height={c.h} loading="lazy" decoding="async" />
-              </button>
-            </li>
-          ))}
-        </ul>
+      <section className="wrap wrap--wide" ref={pop.ref} style={{ position: 'relative', paddingBottom: pop.isOpen ? 560 : 0 }}>
+        {groups.map((g) => {
+          const list = certificates.filter((c) => g.types.includes(c.type)).sort(byAspect)
+          if (!list.length) return null
+          return (
+            <div className="certgroup" key={g.id} id={`cg-${g.id}`}>
+              <h2>{g.title}</h2>
+              <Marquee minItems={4} speed={60}>
+                {list.map((c) => (
+                  <button key={c.id} type="button" className="certitem" onClick={(e) => open(e.currentTarget, c)} aria-label={`Open certificate: ${c.title}`}>
+                    <img src={c.image} alt={c.title} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </Marquee>
+            </div>
+          )
+        })}
+        {pop.node}
       </section>
-      <AnimatePresence>
-        {open !== null && <Lightbox items={viewItems} index={open} onIndex={setOpen} onClose={close} />}
-      </AnimatePresence>
     </PageShell>
   )
 }

@@ -8,6 +8,7 @@ import { experience } from '../data/experience'
 import { certificates } from '../data/certificates'
 import Popover from './Popover'
 import { Chip } from './ui'
+import { Bar } from './Count'
 
 const rnd = (a, b) => a + Math.random() * (b - a)
 
@@ -38,7 +39,7 @@ function SkillCard({ s }) {
         <span className="spanel__logo">{s.logo ? <img src={s.logo} alt="" /> : <b>{s.name.slice(0, 2)}</b>}</span>
         <div><p className="kicker">{cat?.label}</p><h2>{s.name}</h2></div>
       </div>
-      {s.pct != null && <div className="bars__track"><span className="bars__fill is-in" style={{ '--p': `${s.pct}%` }} /></div>}
+      {s.pct != null && <Bar pct={s.pct} />}
       <p className="spanel__lead">{s.headline}</p>
       <ul className="ticks">{s.details.map((d) => <li key={d}>{d}</li>)}</ul>
       <div className="chips">
@@ -64,7 +65,7 @@ export default function SkillField({ onPick, activeCat, openId }) {
   const open = openIdx >= 0 && pts[openIdx] ? { s: skills[openIdx], p: pts[openIdx] } : null
 
   return (
-    <div className="fieldwrap" ref={ref} style={{ minHeight: open ? Math.max(H, open.p.y + D / 2 + 12 + 560) : H }}>
+    <div className="fieldwrap" ref={ref} style={{ minHeight: open ? Math.max(H, open.p.y + 640) : H }}>
       <div className="field" style={{ height: H }}>
         <svg className="field__rings" width="100%" height="100%" aria-hidden="true">
           {[1.45, 2.3, 3.3].map((k) => <circle key={k} cx="50%" cy="50%" r={centerR * k} />)}
@@ -96,7 +97,7 @@ export default function SkillField({ onPick, activeCat, openId }) {
         })}
       </div>
       {open && (
-        <Popover anchor={{ x: open.p.x, y: open.p.y + D / 2 + (open.s.logo ? 14 : 0) }} width={W} onClose={() => onPick(null)} label={open.s.name}>
+        <Popover rect={{ x: open.p.x - D / 2, y: open.p.y - D / 2, w: D, h: D }} width={W} onClose={() => onPick(null)} label={open.s.name}>
           <SkillCard s={open.s} />
         </Popover>
       )}

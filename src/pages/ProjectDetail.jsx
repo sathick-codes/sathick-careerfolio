@@ -5,31 +5,14 @@ import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import Lightbox from '../components/Lightbox'
 import { Chip, Reveal } from '../components/ui'
+import Marquee from '../components/Marquee'
 import { projects, projectById } from '../data/projects'
 import { skillById } from '../data/skills'
 
-function Figures({ figs, onOpen, all }) {
-  if (!figs.length) return null
+function Block({ title, children }) {
   return (
-    <div className={`figs figs--${Math.min(figs.length, 3)}`}>
-      {figs.map((f) => (
-        <figure key={f.src}>
-          <button type="button" onClick={() => onOpen(all.indexOf(f))} aria-label={`Enlarge: ${f.caption}`}>
-            <img src={f.src} alt={f.caption} loading="lazy" decoding="async" />
-          </button>
-          <figcaption>{f.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
-  )
-}
-
-function Block({ title, children, figs = [], onOpen, all }) {
-  const split = figs.length > 0 && figs.length <= 2
-  return (
-    <Reveal className={`pblock ${split ? 'pblock--split' : ''}`}>
+    <Reveal className="pblock">
       <div className="pblock__text"><h2>{title}</h2>{children}</div>
-      {figs.length > 0 && <Figures figs={figs} onOpen={onOpen} all={all} />}
     </Reveal>
   )
 }
@@ -46,9 +29,9 @@ export default function ProjectDetail() {
   const idx = projects.findIndex((x) => x.id === id)
   const prev = projects[(idx - 1 + projects.length) % projects.length]
   const next = projects[(idx + 1) % projects.length]
-  const sec = (s) => p.figures.filter((f) => f.section === s)
-  const items = p.figures.map((f) => ({ src: f.src, title: f.caption, subtitle: p.title }))
-  const props = { onOpen: setLb, all: p.figures }
+  const figs = p.figures.filter((f) => f.section !== 'event')
+  const items = figs.map((f) => ({ src: f.src, title: f.caption, subtitle: p.title }))
+  const figTitle = figs.some((f) => ['cad', 'analysis', 'solution', 'electronics'].includes(f.section)) ? 'Design and Analysis' : 'Prototype'
 
   return (
     <PageShell title={p.title}>
@@ -69,20 +52,28 @@ export default function ProjectDetail() {
           <div className="phero__img"><img src={p.cover} alt={`${p.title} cover`} /></div>
         </header>
 
-        <Block title="Overview" {...props}><p>{p.overview}</p></Block>
-        <Block title="Problem" {...props}><p>{p.problem}</p></Block>
-        <Block title="Objectives" {...props}><List items={p.objectives} /></Block>
-        <Block title="Solution" figs={sec('solution')} {...props}><p>{p.solution}</p></Block>
-        <Block title="Approach" {...props}><List items={p.methodology} ordered /></Block>
-        <Block title="Engineering principles" {...props}><List items={p.principles} /></Block>
-        <Block title="Components" {...props}><List items={p.components} /></Block>
-        {sec('cad').length > 0 && <Block title="Design" figs={sec('cad')} {...props} />}
-        {sec('electronics').length > 0 && <Block title="Electronics" figs={sec('electronics')} {...props} />}
-        {sec('analysis').length > 0 && <Block title="Analysis" figs={sec('analysis')} {...props} />}
-        {sec('prototype').length > 0 && <Block title="Prototype" figs={sec('prototype')} {...props} />}
-        {sec('event').length > 0 && <Block title="Presentation" figs={sec('event')} {...props} />}
-        <Block title="Outcome" {...props}><p>{p.outcome}</p></Block>
-        <Block title="My contribution" {...props}><p>{p.contribution}</p></Block>
+        <Block title="Overview"><p>{p.overview}</p></Block>
+        <Block title="Problem"><p>{p.problem}</p></Block>
+        <Block title="Objectives"><List items={p.objectives} /></Block>
+        <Block title="Solution"><p>{p.solution}</p></Block>
+        <Block title="Approach"><List items={p.methodology} ordered /></Block>
+        <Block title="Engineering principles"><List items={p.principles} /></Block>
+        <Block title="Components"><List items={p.components} /></Block>
+        {figs.length > 0 && (
+          <Reveal className="pblock">
+            <h2>{figTitle}</h2>
+            <Marquee minItems={4}>
+              {figs.map((f, i) => (
+                <figure className="mfig" key={f.src}>
+                  <button type="button" onClick={() => setLb(i)} aria-label={`Enlarge: ${f.caption}`}><img src={f.src} alt={f.caption} loading="lazy" decoding="async" /></button>
+                  <figcaption>{f.caption}</figcaption>
+                </figure>
+              ))}
+            </Marquee>
+          </Reveal>
+        )}
+        <Block title="Outcome"><p>{p.outcome}</p></Block>
+        <Block title="My contribution"><p>{p.contribution}</p></Block>
 
         <Reveal className="pblock">
           <h2>Skill set from this outcome</h2>

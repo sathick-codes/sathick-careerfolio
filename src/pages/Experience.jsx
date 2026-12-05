@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 import PageShell from '../components/PageShell'
-import Popover from '../components/Popover'
+import { usePop } from '../hooks/usePop'
 import { Chip, PageHead, Reveal } from '../components/ui'
 import { experience } from '../data/experience'
 import { education, learning } from '../data/education'
@@ -11,24 +11,26 @@ import { projectById } from '../data/projects'
 
 export default function Experience() {
   const loc = useLocation()
-  const wrap = useRef(null)
-  const [sel, setSel] = useState(null) // {e, anchor}
-  const [W, setW] = useState(900)
-
-  useEffect(() => {
-    const on = () => wrap.current && setW(wrap.current.clientWidth)
-    on(); window.addEventListener('resize', on)
-    return () => window.removeEventListener('resize', on)
-  }, [])
-
-  const openFor = (e, el) => {
-    const c = wrap.current.getBoundingClientRect(), r = el.getBoundingClientRect()
-    setSel({ e, anchor: { x: r.left - c.left + r.width / 2, y: r.bottom - c.top } })
-  }
+  const pop = usePop()
+  const content = (e) => (
+    <div className="spanel">
+      <p className="kicker">{e.duration} · {e.place}</p>
+      <h2>{e.role}</h2>
+      <p className="icard__org">{e.org}</p>
+      <p className="spanel__lead">{e.summary}</p>
+      <ul className="ticks">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
+      <div className="chips">
+        {e.skills.map((s) => skillById[s] && <Chip key={s} to={`/skills?skill=${s}`} tone="skill">{skillById[s].name}</Chip>)}
+        {e.projects.map((p) => <Chip key={p} to={`/projects/${p}`} tone="exp">{projectById[p].title}</Chip>)}
+        {e.certificate && <Chip to={`/certifications?cert=${e.certificate}`} tone="cert">Certificate</Chip>}
+      </div>
+    </div>
+  )
+  const openFor = (e, el) => pop.open(el, content(e), { label: e.role, maxW: 520 })
   useEffect(() => {
     if (loc.state?.open) {
       const e = experience.find((x) => x.id === loc.state.open)
-      setTimeout(() => { const el = document.getElementById(`exp-${loc.state.open}`); if (e && el && wrap.current) openFor(e, el) }, 500)
+      setTimeout(() => { const el = document.getElementById(`exp-${loc.state.open}`); if (e && el && pop.ref.current) openFor(e, el) }, 500)
     }
   }, [loc.state])
   useEffect(() => {
@@ -40,12 +42,12 @@ export default function Experience() {
   return (
     <PageShell title="Experience">
       <PageHead kicker="Experience and Education" title="Where I’ve worked and learned" />
-      <section className="wrap" ref={wrap} style={{ position: 'relative', paddingBottom: sel ? 520 : 0 }}>
+      <section className="wrap" ref={pop.ref} style={{ position: 'relative', paddingBottom: pop.isOpen ? 520 : 0 }}>
         <h2 className="sechead">Experience</h2>
         <ul className="cards3">
           {experience.map((e, i) => (
             <Reveal as="li" key={e.id} delay={(i % 3) * 0.07}>
-              <button id={`exp-${e.id}`} className="icard" style={{ '--fd': `${6 + (i % 3)}s`, '--fl': `${-i}s` }} onClick={(ev) => (sel?.e.id === e.id ? setSel(null) : openFor(e, ev.currentTarget))}>
+              <button id={`exp-${e.id}`} className="icard" style={{ '--fd': `${6 + (i % 3)}s`, '--fl': `${-i}s` }} onClick={(ev) => openFor(e, ev.currentTarget)}>
                 <span className="icard__dur">{e.duration}</span>
                 <h3>{e.role}</h3>
                 <span className="icard__org">{e.org}</span>
@@ -70,22 +72,7 @@ export default function Experience() {
           ))}
         </ul>
 
-        {sel && (
-          <Popover anchor={sel.anchor} width={W} onClose={() => setSel(null)} label={sel.e.role} maxW={520}>
-            <div className="spanel">
-              <p className="kicker">{sel.e.duration} · {sel.e.place}</p>
-              <h2>{sel.e.role}</h2>
-              <p className="icard__org">{sel.e.org}</p>
-              <p className="spanel__lead">{sel.e.summary}</p>
-              <ul className="ticks">{sel.e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <div className="chips">
-                {sel.e.skills.map((s) => skillById[s] && <Chip key={s} to={`/skills?skill=${s}`} tone="skill">{skillById[s].name}</Chip>)}
-                {sel.e.projects.map((p) => <Chip key={p} to={`/projects/${p}`} tone="exp">{projectById[p].title}</Chip>)}
-                {sel.e.certificate && <Chip to={`/certifications?cert=${sel.e.certificate}`} tone="cert">Certificate</Chip>}
-              </div>
-            </div>
-          </Popover>
-        )}
+        {pop.node}
       </section>
     </PageShell>
   )

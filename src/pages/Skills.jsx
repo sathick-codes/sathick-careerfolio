@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import PageShell from '../components/PageShell'
 import SkillField from '../components/SkillField'
 import { PageHead } from '../components/ui'
+import { Bar } from '../components/Count'
 import { categories, skills } from '../data/skills'
 
 export default function Skills() {
@@ -34,7 +35,7 @@ export default function Skills() {
                   {skills.filter((s) => s.cat === c.id).map((s) => (
                     <li key={s.id}>
                       <span className="skillmap__name">{s.name}</span>
-                      {s.pct != null && <span className="bars__track bars__track--thin"><span className="bars__fill is-in" style={{ '--p': `${s.pct}%` }} /></span>}
+                      {s.pct != null && <Bar pct={s.pct} thin />}
                     </li>
                   ))}
                 </ul>

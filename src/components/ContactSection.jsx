@@ -1,37 +1,16 @@
 import { useState } from 'react'
-import { FileText, Github, Linkedin, Mail, Phone, Send } from 'lucide-react'
+import { FileText, Github, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react'
 import { contact } from '../data/contact'
 
-const ENDPOINT = `https://formsubmit.co/ajax/${contact.email}`
+const WA = '916381032845' // WhatsApp number, country code first, digits only
 
 export default function ContactSection() {
-  const [state, setState] = useState('idle') // idle | sending | sent | error
-  const submit = async (e) => {
-    e.preventDefault()
-    const f = e.currentTarget
-    const data = new FormData(f)
-    setState('sending')
-    try {
-      const r = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          message: data.get('message'),
-          _subject: `Portfolio message from ${data.get('name')}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      })
-      const j = await r.json().catch(() => ({}))
-      if (!r.ok || j.success === 'false') throw new Error('failed')
-      setState('sent')
-      f.reset()
-    } catch {
-      setState('error')
-    }
-  }
+  const [name, setName] = useState('')
+  const [subject, setSubject] = useState('')
+  const [msg, setMsg] = useState('')
+  const body = `${msg}${name ? `\n\n${name}` : ''}`
+  const mail = `mailto:${contact.email}?subject=${encodeURIComponent(subject || 'Hello Sathick')}&body=${encodeURIComponent(body)}`
+  const chat = `https://wa.me/${WA}?text=${encodeURIComponent(`${subject ? subject + '\n' : ''}${body}`)}`
   return (
     <div className="contact">
       <div className="contact__info">
@@ -46,16 +25,17 @@ export default function ContactSection() {
           <li><a href={contact.resume} target="_blank" rel="noreferrer"><FileText size={20} /><span><small>Resume</small>View document</span></a></li>
         </ul>
       </div>
-      <form className="contact__form" onSubmit={submit}>
-        <label>Your name<input name="name" required autoComplete="name" placeholder="Name" /></label>
-        <label>Your email<input name="email" type="email" required autoComplete="email" placeholder="you@example.com" /></label>
-        <label>Message<textarea name="message" required rows={5} placeholder="Type your message here" /></label>
-        <button className="btn btn--primary" type="submit" disabled={state === 'sending'}>
-          <Send size={17} /> {state === 'sending' ? 'Sending…' : 'Send message'}
-        </button>
-        {state === 'sent' && <p className="form__ok" role="status">Thank you, your message has been sent.</p>}
-        {state === 'error' && <p className="form__err" role="alert">Could not send right now. Please email me directly.</p>}
-      </form>
+      <div className="contact__form">
+        <h3>You can message here</h3>
+        <p className="contact__quote">“Every great build begins with a simple hello.”</p>
+        <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Name" /></label>
+        <label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" /></label>
+        <label>Message<textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} placeholder="Type your message" /></label>
+        <div className="contact__actions">
+          <a className="btn btn--primary" href={mail}><Mail size={17} /> Mail me</a>
+          <a className="btn btn--wa" href={chat} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat with me</a>
+        </div>
+      </div>
     </div>
   )
 }

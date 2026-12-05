@@ -1,24 +1,40 @@
-import { useEffect, useRef } from 'react'
-import { X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 /**
- * Card that opens next to what was tapped, inside the page flow (no overlay, no blur, no scroll lock).
- * Scrolling outside the card scrolls the page; a tall card scrolls on its own.
- * `anchor` = {x, y} (centre x and bottom y of the tapped item, relative to the container), `width` = container width.
+ * iOS style floating window. Opens beside / over the tapped item, inside the page flow:
+ * no overlay, no blur on the page, no scroll lock.
+ * rect = {x,y,w,h} of the tapped item relative to the host (position: relative) element.
+ * onMaximize (optional) adds the green control.
  */
-export default function Popover({ anchor, width, onClose, children, label, maxW = 460 }) {
+export default function Popover({ rect, width, onClose, onMaximize, children, label, maxW = 460 }) {
   const ref = useRef(null)
-  useEffect(() => { const t = setTimeout(() => ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 350); return () => clearTimeout(t) }, [])
+  const [h, setH] = useState(0)
   useEffect(() => {
+    const t = setTimeout(() => ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 350)
     const esc = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', esc)
-    return () => window.removeEventListener('keydown', esc)
+    return () => { clearTimeout(t); window.removeEventListener('keydown', esc) }
   }, [onClose])
-  const w = Math.min(maxW, width - 16)
-  const left = Math.max(8, Math.min(anchor.x - w / 2, width - w - 8))
+  useEffect(() => { if (ref.current) setH(ref.current.offsetHeight) })
+
+  const mobile = width < 620
+  const w = mobile ? width - 16 : Math.min(maxW, width - 16)
+  let left
+  if (mobile) left = 8
+  else {
+    const cx = rect.x + rect.w / 2
+    // open on the left of the item when it sits on the right half, otherwise on its right; overlap a little
+    left = cx > width / 2 ? rect.x - w + Math.min(40, rect.w * 0.4) : rect.x + rect.w - Math.min(40, rect.w * 0.4)
+    left = Math.max(8, Math.min(left, width - w - 8))
+  }
+  const top = Math.max(0, rect.y + (mobile ? 6 : -8))
   return (
-    <div ref={ref} className="pop" role="dialog" aria-label={label} style={{ left, top: anchor.y + 12, width: w }}>
-      <button className="iconbtn pop__x" onClick={onClose} aria-label="Close"><X size={16} /></button>
+    <div ref={ref} className="pop" role="dialog" aria-label={label} style={{ left, top, width: w }}>
+      <div className="pop__bar">
+        <button className="dot dot--red" onClick={onClose} aria-label="Close" />
+        {onMaximize && <button className="dot dot--green" onClick={onMaximize} aria-label="Open full page" />}
+      </div>
       <div className="pop__body">{children}</div>
     </div>
   )

@@ -11,6 +11,7 @@ export default function About() {
       <PageHead kicker="About" title="Engineer by curiosity, builder by habit" lead={personal.intro} />
       <section className="wrap about">
         <Reveal className="about__side">
+          <div className="aphoto"><img src="/assets/personal/about-photo.webp" alt="Sathick A.S" width="640" height="800" /></div>
           <ul className="facts">
             <li><span>Born</span>{personal.born}</li>
             <li><span>University</span>B.S. Abdur Rahman Crescent Institute, Chennai</li>

@@ -1,25 +1,15 @@
-import { useMemo, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
 import PageShell from '../components/PageShell'
-import ScatterGallery from '../components/ScatterGallery'
-import Lightbox from '../components/Lightbox'
+import GalleryPost from '../components/GalleryPost'
 import { PageHead } from '../components/ui'
-import { gallery, galleryPath } from '../data/gallery'
+import { gallery } from '../data/gallery'
 
 export default function Gallery() {
-  const items = useMemo(() => gallery.map((g) => ({ ...g, src: galleryPath(g.file) })), [])
-  const [open, setOpen] = useState(null)
   return (
     <PageShell title="Gallery">
       <PageHead kicker="Gallery" title="Moments and milestones" />
-      <section className="wrap">
-        <div className="gbox">
-          <ScatterGallery items={items} onOpen={setOpen} />
-        </div>
+      <section className="wrap feed">
+        {gallery.map((p) => <GalleryPost key={p.id} post={p} />)}
       </section>
-      <AnimatePresence>
-        {open !== null && <Lightbox items={items.map((i) => ({ src: i.src, title: i.title }))} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
-      </AnimatePresence>
     </PageShell>
   )
 }

@@ -42,7 +42,7 @@ export default function HeroHolo() {
           transition={{ duration: 2.1, ease: [0.4, 0, 0.2, 1] }}
           onAnimationComplete={() => stage === 1 && setStage(2)}
         >
-          <img className="holo__h" src="/assets/hero/h.webp" alt="" width="896" height="1200" draggable="false" />
+          <img className="holo__h" src="/assets/hero/h-real.webp" alt="" width="896" height="1200" draggable="false" />
           <span className="holo__scanlines" />
         </motion.div>
 

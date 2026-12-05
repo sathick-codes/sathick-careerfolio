@@ -1,9 +1,12 @@
 import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, FileText } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import HeroHolo from '../components/HeroHolo'
 import ContactSection from '../components/ContactSection'
+import { ProjectTile, ProjectWindow } from '../components/ProjectTile'
+import { CountUp, Bar } from '../components/Count'
+import { usePop } from '../hooks/usePop'
 import { Reveal, SectionTitle } from '../components/ui'
 import { personal } from '../data/personal'
 import { contact } from '../data/contact'
@@ -17,6 +20,9 @@ const internships = experience.filter((e) => e.id !== 'asme').length
 
 export default function Home() {
   const { hash } = useLocation()
+  const pop = usePop()
+  const nav = useNavigate()
+  const openProject = (el, p) => pop.open(el, <ProjectWindow p={p} />, { label: p.title, maxW: 440, onMaximize: () => nav(`/projects/${p.id}`) })
   useEffect(() => {
     if (hash === '#contact') {
       const t = setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 500)
@@ -26,7 +32,7 @@ export default function Home() {
   const recent = experience[0]
   const study = education[0]
   const stats = [
-    { value: '9.26', label: 'CGPA' },
+    { value: 9.26, dec: 2, label: 'CGPA' },
     { value: internships, label: 'Internship experience' },
     { value: projects.length, label: 'Projects' },
     { value: certificates.length, label: 'Certifications' },
@@ -62,7 +68,7 @@ export default function Home() {
             </div>
             <ul className="stats">
               {stats.map((h) => (
-                <li key={h.label}><strong>{h.value}</strong><span>{h.label}</span></li>
+                <li key={h.label}><strong><CountUp to={h.value} decimals={h.dec || 0} /></strong><span>{h.label}</span></li>
               ))}
             </ul>
           </div>
@@ -77,7 +83,7 @@ export default function Home() {
               <li key={s.id}>
                 <Link to={`/skills?skill=${s.id}`}>
                   <span className="bars__top"><span>{s.name}</span></span>
-                  <span className="bars__track"><span className="bars__fill" style={{ '--p': `${s.pct}%` }} /></span>
+                  <Bar pct={s.pct} />
                 </Link>
               </li>
             ))}
@@ -85,26 +91,15 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="wrap section">
+      <section className="wrap section" ref={pop.ref} style={{ position: 'relative', paddingBottom: pop.isOpen ? 360 : undefined }}>
         <Reveal>
           <SectionTitle kicker="Projects" title="Highlighted projects" />
           <ul className="cards3 cards3--two">
-            {featuredProjects.map((p, i) => (
-              <li key={p.id}>
-                <Link to={`/projects/${p.id}`} className="pcard" style={{ '--fd': `${6 + i}s`, '--fl': `${-i * 1.5}s` }}>
-                  <span className="pcard__img"><img src={p.cover} alt={`${p.title} cover`} loading="lazy" decoding="async" /></span>
-                  <span className="pcard__body">
-                    <span className="pcard__cat">{p.category}</span>
-                    <h3>{p.title}</h3>
-                    <p>{p.short}</p>
-                    <span className="pcard__foot"><span className="status">{p.status}</span><span className="pcard__more">View details <ArrowRight size={15} /></span></span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {featuredProjects.map((p, i) => <li key={p.id}><ProjectTile p={p} i={i} onOpen={openProject} /></li>)}
           </ul>
           <div className="center" style={{ marginTop: 26 }}><Link className="btn" to="/projects">View more <ArrowRight size={17} /></Link></div>
         </Reveal>
+        {pop.node}
       </section>
 
       <section className="wrap section">
