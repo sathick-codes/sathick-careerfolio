@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import Popover from '../components/Popover'
 
 /** Host helper: attach `ref` to a position:relative wrapper, call open(el, content, opts) on tap. */
@@ -18,10 +19,14 @@ export function usePop() {
   }
   const openAt = (rect, content, opts = {}) => setSt({ rect, content, opts })
   const close = () => setSt(null)
-  const node = st && (
-    <Popover rect={st.rect} width={W} onClose={close} onMaximize={st.opts.onMaximize} label={st.opts.label} maxW={st.opts.maxW}>
-      {st.content}
-    </Popover>
+  const node = (
+    <AnimatePresence>
+      {st && (
+        <Popover key={st.rect.x + ':' + st.rect.y + ':' + (st.opts.label || '')} rect={st.rect} width={W} onClose={close} onMaximize={st.opts.onMaximize} label={st.opts.label} maxW={st.opts.maxW}>
+          {st.content}
+        </Popover>
+      )}
+    </AnimatePresence>
   )
   return { ref, open, openAt, close, node, isOpen: !!st, W }
 }

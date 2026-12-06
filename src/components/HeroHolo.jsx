@@ -31,7 +31,7 @@ export default function HeroHolo() {
   return (
     <div className="holo" role="img" aria-label="Holographic projection of Sathick A.S above a projector pod, surrounded by engineering software logos">
       <div className={`holo__halo ${stage >= 1 ? 'is-on' : ''}`} />
-      <div className="holo__platform" />
+      <div className={`holo__platform ${stage >= 1 ? "is-on" : ""}`} />
 
       <motion.div className="holo__group" animate={stage >= 2 ? { y: [0, -12, 0], rotate: [0, 0.5, 0] } : { y: 0, rotate: 0 }} transition={stage >= 2 ? { duration: 6.5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}>
         {/* Hologram (H), revealed bottom-to-top as if projected */}
@@ -48,7 +48,7 @@ export default function HeroHolo() {
 
         {stage === 1 && (
           <>
-            <motion.span className="holo__sweep" initial={{ top: '76%', opacity: 1 }} animate={{ top: '6%', opacity: [1, 1, 0] }} transition={{ duration: 2.1, ease: [0.4, 0, 0.2, 1] }} />
+            <motion.span className="holo__sweep" initial={{ top: '77%', width: '5%', opacity: 1 }} animate={{ top: '44%', width: '56%', opacity: [1, 1, 0] }} transition={{ duration: 1.5, ease: [0.4, 0, 0.2, 1] }} />
           </>
         )}
 

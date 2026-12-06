@@ -6,7 +6,7 @@ export const personal = {
   siteTitle: 'Sathick A.S | Mechanical Engineer',
   tagline: 'A Curious Mechanical Engineer',
   lastUpdated: '5 December 2026',
-  roles: ['CAD & Design', 'CAE & Simulation', 'Aerospace Structures', 'Prototyping'],
+  roles: ['CAD & Design', 'CAE & Simulation', 'Aerospace Enthusiast', 'Prototyping'],
   summary:
     'Curious Mechanical Engineer driven by precision and innovation, mastering fluid flow, thermal systems and engineering design. Passionate about solving complex challenges through analytical thinking, creativity and multidisciplinary collaboration to develop efficient, sustainable and impactful engineering solutions.',
   intro:

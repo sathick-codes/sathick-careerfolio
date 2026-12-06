@@ -10,11 +10,10 @@ import { experience } from '../data/experience'
 import { skillById } from '../data/skills'
 
 const groups = [
-  { id: 'membership', title: 'Memberships', types: ['Membership'] },
   { id: 'achievements', title: 'Achievements', types: ['Award'] },
-  { id: 'internships', title: 'Internships', types: ['Internship'] },
-  { id: 'workshops', title: 'Workshops and Events', types: ['Workshop', 'Event'] },
+  { id: 'internships', title: 'Internships and Memberships', types: ['Internship', 'Membership'] },
   { id: 'courses', title: 'Courses', types: ['Course'] },
+  { id: 'workshops', title: 'Workshops and Events', types: ['Workshop', 'Event'] },
 ]
 const byAspect = (a, b) => (b.w >= b.h) - (a.w >= a.h)
 
@@ -26,7 +25,7 @@ function CertLinks({ c }) {
       {l.project && <Chip to={`/projects/${l.project}`} tone="skill">{projectById[l.project].title}</Chip>}
       {l.experience && <Chip to="/experience" tone="exp">{experience.find((e) => e.id === l.experience)?.org}</Chip>}
       {l.skill && <Chip to={`/skills?skill=${l.skill}`} tone="skill">{skillById[l.skill].name}</Chip>}
-      {l.gallery && <Chip to="/gallery" tone="cert">Photos</Chip>}
+      {l.gallery && <Chip to={`/gallery?post=${l.gallery}`} tone="cert">Photos</Chip>}
     </div>
   )
 }

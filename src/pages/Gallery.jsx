@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, Images } from 'lucide-react'
 import PageShell from '../components/PageShell'
@@ -29,10 +30,23 @@ export default function Gallery() {
   const pop = usePop()
   const mobile = useIsMobile()
   const [start, setStart] = useState(null)
+  const [params, setParams] = useSearchParams()
   const open = (el, p) => {
     if (mobile) setStart(p.id)
     else pop.open(el, <PostWindow post={p} />, { label: p.caption, maxW: 860 })
   }
+  useEffect(() => {
+    const id = params.get('post')
+    const post = gallery.find((g) => g.id === id)
+    if (!post) return
+    const t = setTimeout(() => {
+      const el = document.getElementById(`tile-${id}`)
+      if (mobile) setStart(id)
+      else if (el && pop.ref.current) pop.open(el, <PostWindow post={post} />, { label: post.caption, maxW: 860 })
+      setParams({}, { replace: true })
+    }, 600)
+    return () => clearTimeout(t)
+  }, [params, mobile])
   return (
     <PageShell title="Gallery">
       <PageHead kicker="Gallery" title="Sathickgram" />
@@ -44,7 +58,7 @@ export default function Gallery() {
         <ul className="iggrid">
           {gallery.map((p) => (
             <li key={p.id}>
-              <button type="button" onClick={(e) => open(e.currentTarget, p)} aria-label={p.caption}>
+              <button type="button" id={`tile-${p.id}`} onClick={(e) => open(e.currentTarget, p)} aria-label={p.caption}>
                 <img src={galleryPath(p.images[0])} alt={p.caption} loading="lazy" decoding="async" />
                 {p.images.length > 1 && <Images className="iggrid__multi" size={18} />}
               </button>

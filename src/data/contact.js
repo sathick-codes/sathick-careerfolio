@@ -6,6 +6,7 @@ export const contact = {
   linkedinLabel: 'linkedin.com/in/sathick-as',
   github: 'https://github.com/sathick-codes',
   githubLabel: 'github.com/sathick-codes',
+  careerfolio: 'https://sathick-careerfolio.vercel.app/',
   resume: '/docs/Sathick_AS_Resume.pdf',
   location: 'Chennai, Tamil Nadu, India',
 }

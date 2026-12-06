@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Compass, GraduationCap, Target, Trophy } from 'lucide-react'
+import { ArrowRight, Compass, FileText, GraduationCap, Target, Trophy } from 'lucide-react'
+import { contact } from '../data/contact'
 import PageShell from '../components/PageShell'
 import { PageHead, Reveal } from '../components/ui'
 import { personal } from '../data/personal'
@@ -19,6 +20,7 @@ export default function About() {
             <li><span>CGPA</span>9.26 (till 6th semester)</li>
             <li><span>Languages</span>{personal.languages.join(', ')}</li>
           </ul>
+          <a className="resumebox" href={contact.resume} target="_blank" rel="noreferrer"><span><FileText size={22} /></span>Resume</a>
         </Reveal>
         <div className="about__body">
           <Reveal>
@@ -34,7 +36,7 @@ export default function About() {
           <Reveal className="about__links">
             <Link className="btn btn--primary" to="/skills">Skills <ArrowRight size={18} /></Link>
             <Link className="btn" to="/projects">Projects</Link>
-            <Link className="btn btn--ghost" to="/#contact">Contact</Link>
+            <Link className="btn btn--ghost" to="/contact">Connect</Link>
           </Reveal>
         </div>
       </section>

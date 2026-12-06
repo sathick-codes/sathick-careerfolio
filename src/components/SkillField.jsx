@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useWidth } from '../hooks/useSize'
 import { categories, skills } from '../data/skills'
 import { projectById } from '../data/projects'
@@ -96,11 +96,13 @@ export default function SkillField({ onPick, activeCat, openId }) {
           )
         })}
       </div>
+      <AnimatePresence>
       {open && (
-        <Popover rect={{ x: open.p.x - D / 2, y: open.p.y - D / 2, w: D, h: D }} width={W} onClose={() => onPick(null)} label={open.s.name}>
+        <Popover key={open.s.id} rect={{ x: open.p.x - D / 2, y: open.p.y - D / 2, w: D, h: D }} width={W} onClose={() => onPick(null)} label={open.s.name}>
           <SkillCard s={open.s} />
         </Popover>
       )}
+      </AnimatePresence>
     </div>
   )
 }

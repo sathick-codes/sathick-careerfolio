@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { FileText } from 'lucide-react'
-import { contact } from '../data/contact'
 import { AnimatePresence, motion } from 'framer-motion'
 import { GearPair } from './Gears'
 import { personal } from '../data/personal'
@@ -14,7 +12,7 @@ export const navItems = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/certifications', label: 'Certifications' },
   { to: '/experience', label: 'Experience' },
-  { to: '/#contact', label: 'Contact', hash: true },
+  { to: '/contact', label: 'Connect' },
 ]
 
 export default function Navbar() {
@@ -54,7 +52,6 @@ export default function Navbar() {
               </NavLink>
             ),
           )}
-          <a className="nav__resume" href={contact.resume} target="_blank" rel="noreferrer"><FileText size={15} /> Resume</a>
         </nav>
 
         <button
@@ -75,16 +72,15 @@ export default function Navbar() {
               {navItems.map((n, i) => (
                 <motion.li key={n.to} initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * i + 0.1 }}>
                   {n.hash ? (
-                    <Link to={n.to} className={`nav__sheetlink ${onContact ? 'is-active' : ''}`}><span className="nav__idx">{String(i + 1).padStart(2, '0')}</span>{n.label}</Link>
+                    <Link to={n.to} className={`nav__sheetlink ${onContact ? 'is-active' : ''}`}>{n.label}</Link>
                   ) : (
                     <NavLink to={n.to} end={n.end} className={({ isActive }) => `nav__sheetlink ${isActive && !(n.end && onContact) ? 'is-active' : ''}`}>
-                      <span className="nav__idx">{String(i + 1).padStart(2, '0')}</span>
+                      
                       {n.label}
                     </NavLink>
                   )}
                 </motion.li>
               ))}
-              <li><a className="nav__sheetlink" href={contact.resume} target="_blank" rel="noreferrer"><span className="nav__idx">09</span>Resume</a></li>
             </ul>
           </motion.nav>
         )}

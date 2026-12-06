@@ -20,6 +20,7 @@ export default function ProjectDetail() {
           <div className="phero__text">
             <p className="kicker">{p.category}</p>
             <h1>{p.title}</h1>
+            {p.role && <p className="pcard__role">Role: {p.role}</p>}
             <p className="lead">{p.subtitle}</p>
             <div className="chips">
               <Chip tone="status">{p.status}</Chip>

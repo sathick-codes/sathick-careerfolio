@@ -9,6 +9,7 @@ export function ProjectTile({ p, i = 0, onOpen }) {
       <span className="pcard__body">
         <span className="pcard__cat">{p.category}</span>
         <h3>{p.title}</h3>
+        {p.role && <span className="pcard__role">Role: {p.role}</span>}
         <p>{p.short}</p>
         <span className="pcard__foot"><span className="status">{p.status}</span><span className="pcard__more">View details <ArrowRight size={15} /></span></span>
       </span>
@@ -23,6 +24,7 @@ export function ProjectWindow({ p }) {
       <img src={p.cover} alt={`${p.title} cover`} />
       <p className="kicker">{p.category}</p>
       <h2>{p.title}</h2>
+      {p.role && <p className="pcard__role">Role: {p.role}</p>}
       <p className="muted">{p.subtitle}</p>
       <div className="chips"><Chip tone="status">{p.status}</Chip><Chip>{p.period}</Chip>{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
       {p.link && <p style={{ marginTop: 12 }}><a className="textlink" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label} <ExternalLink size={15} /></a></p>}

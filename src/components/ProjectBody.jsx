@@ -41,7 +41,7 @@ export default function ProjectBody({ p }) {
         </Sec>
       )}
       <Sec title="Outcome"><p>{p.outcome}</p></Sec>
-      <Sec title="My contribution"><p>{p.contribution}</p></Sec>
+      <Sec title="My contribution"><p>{p.roleInText ? `As a ${p.role}, I ${p.contribution}` : p.contribution}</p></Sec>
       <Sec title="Skill set from this outcome">
         <div className="chips">{p.skills.map((s) => skillById[s] && <Chip key={s}>{skillById[s].name}</Chip>)}</div>
       </Sec>

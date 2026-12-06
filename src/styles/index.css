@@ -502,3 +502,33 @@ main{min-height:100vh;padding-top:var(--nav)}
   .certitem img{height:210px}
   .iggrid{gap:2px}
 }
+
+/* ---- revision 5 ---- */
+.rv{animation:rv .65s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--rv,0ms)}
+@keyframes rv{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-8px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.holo__sweep{left:50%!important;right:auto!important;translate:-50% 0;border-radius:3px;background:linear-gradient(90deg,transparent,#bff,transparent)}
+.holo__platform{opacity:0;transition:opacity 1.2s}
+.holo__platform.is-on{opacity:1}
+.pcard__role{display:block;font:.74rem var(--f-m);color:var(--cy);letter-spacing:.04em;margin:-2px 0 8px}
+.pcard__img{margin:10px 10px 0;border-radius:14px}
+.pcard{padding:0}
+.iggrid{gap:8px}
+.iggrid button{border-radius:12px}
+.quote{margin:0;padding:26px 20px 6px;text-align:center}
+.quote blockquote{margin:0 auto;max-width:640px;font-style:italic;font-size:1.02rem;color:#c6d6ee}
+.quote figcaption{display:grid;width:max-content;margin:12px auto 0;text-align:left;color:var(--cy);font-size:.88rem}
+.quote figcaption span:last-child{padding-left:.9em}
+.footer__copy{padding-top:14px}
+.resumebox{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-weight:500;transition:.3s}
+.resumebox span{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--bl),#12b4ff);color:#fff}
+.resumebox:hover{border-color:var(--cy);transform:translateY(-3px)}
+.contact--home{grid-template-columns:1fr 1fr}
+.contactpage{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start;padding-bottom:30px}
+.contactpane{display:grid;gap:20px}
+.bubbles{display:flex;gap:14px}
+.cbubble{flex:1;padding:16px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(20,40,80,.4);cursor:pointer;font:600 1rem var(--f-h);transition:.3s}
+.cbubble.is-on{background:linear-gradient(135deg,var(--bl),#12b4ff);border-color:transparent;color:#fff;box-shadow:0 0 28px rgba(40,140,255,.45)}
+.contactpane .contact__form{padding:26px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.works{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.works legend{font-size:.85rem;color:var(--mu);margin-bottom:6px}
+@media(max-width:820px){.contactpage,.contact--home{grid-template-columns:1fr}}
