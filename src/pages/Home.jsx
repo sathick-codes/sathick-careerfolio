@@ -22,7 +22,7 @@ export default function Home() {
   const { hash } = useLocation()
   const pop = usePop()
   const nav = useNavigate()
-  const openProject = (el, p) => pop.open(el, <ProjectWindow p={p} />, { label: p.title, maxW: 440, onMaximize: () => nav(`/projects/${p.id}`) })
+  const openProject = (el, p) => pop.open(el, <ProjectWindow p={p} />, { label: p.title, maxW: 820, onMaximize: () => nav(`/projects/${p.id}`) })
   useEffect(() => {
     if (hash === '#contact') {
       const t = setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 500)

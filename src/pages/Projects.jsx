@@ -8,7 +8,7 @@ import { projects } from '../data/projects'
 export default function Projects() {
   const pop = usePop()
   const nav = useNavigate()
-  const open = (el, p) => pop.open(el, <ProjectWindow p={p} />, { label: p.title, maxW: 440, onMaximize: () => nav(`/projects/${p.id}`) })
+  const open = (el, p) => pop.open(el, <ProjectWindow p={p} />, { label: p.title, maxW: 820, onMaximize: () => nav(`/projects/${p.id}`) })
   return (
     <PageShell title="Projects">
       <PageHead kicker="Projects" title="Engineering projects" />

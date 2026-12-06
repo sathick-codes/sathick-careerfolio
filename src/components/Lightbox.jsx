@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
@@ -18,7 +19,7 @@ export default function Lightbox({ items, index, onIndex, onClose }) {
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', k) }
   }, [prev, next, onClose])
   if (!it) return null
-  return (
+  return createPortal(
     <motion.div className="lightbox" role="dialog" aria-modal="true" aria-label={it.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <button className="iconbtn lightbox__x" onClick={onClose} aria-label="Close viewer"><X size={20} /></button>
       {items.length > 1 && (
@@ -37,6 +38,7 @@ export default function Lightbox({ items, index, onIndex, onClose }) {
           <em>{index + 1} / {items.length}</em>
         </figcaption>
       </motion.figure>
-    </motion.div>
+    </motion.div>,
+    document.body,
   )
 }

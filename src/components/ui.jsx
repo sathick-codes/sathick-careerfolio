@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, X } from 'lucide-react'
 
-export function PageHead({ kicker, title, lead, children }) {
+export function PageHead({ kicker, title, lead, children, small }) {
   return (
-    <header className="pagehead wrap">
+    <header className={`pagehead wrap ${small ? 'pagehead--sm' : ''}`}>
       <p className="kicker">{kicker}</p>
       <h1>{title}</h1>
       {lead && <p className="lead">{lead}</p>}

@@ -1,5 +1,6 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { Chip } from './ui'
+import ProjectBody from './ProjectBody'
 
 export function ProjectTile({ p, i = 0, onOpen }) {
   return (
@@ -15,14 +16,17 @@ export function ProjectTile({ p, i = 0, onOpen }) {
   )
 }
 
+/** Wide floating window: the same details as the full project page. */
 export function ProjectWindow({ p }) {
   return (
     <div className="pwin">
       <img src={p.cover} alt={`${p.title} cover`} />
       <p className="kicker">{p.category}</p>
       <h2>{p.title}</h2>
-      <p>{p.short}</p>
-      <div className="chips"><Chip tone="status">{p.status}</Chip>{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
+      <p className="muted">{p.subtitle}</p>
+      <div className="chips"><Chip tone="status">{p.status}</Chip><Chip>{p.period}</Chip>{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
+      {p.link && <p style={{ marginTop: 12 }}><a className="textlink" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label} <ExternalLink size={15} /></a></p>}
+      <ProjectBody p={p} />
     </div>
   )
 }

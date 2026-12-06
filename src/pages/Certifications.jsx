@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PageShell from '../components/PageShell'
 import Marquee from '../components/Marquee'
-import { Chip, PageHead } from '../components/ui'
+import { Chip, PageHead, Reveal } from '../components/ui'
 import { usePop } from '../hooks/usePop'
 import { certificates } from '../data/certificates'
 import { projectById } from '../data/projects'
@@ -58,22 +58,22 @@ export default function Certifications() {
 
   return (
     <PageShell title="Certifications">
-      <PageHead kicker="Certifications" title={`${certificates.length} certificates`} />
+      <PageHead kicker="Certifications" title={`${certificates.length} certificates`} small />
       <section className="wrap wrap--wide" ref={pop.ref} style={{ position: 'relative', paddingBottom: pop.isOpen ? 560 : 0 }}>
         {groups.map((g) => {
           const list = certificates.filter((c) => g.types.includes(c.type)).sort(byAspect)
           if (!list.length) return null
           return (
-            <div className="certgroup" key={g.id} id={`cg-${g.id}`}>
+            <Reveal className="certgroup" key={g.id}><div id={`cg-${g.id}`}>
               <h2>{g.title}</h2>
-              <Marquee minItems={4} speed={60}>
+              <Marquee>
                 {list.map((c) => (
                   <button key={c.id} type="button" className="certitem" onClick={(e) => open(e.currentTarget, c)} aria-label={`Open certificate: ${c.title}`}>
                     <img src={c.image} alt={c.title} width={c.w} height={c.h} loading="lazy" decoding="async" />
                   </button>
                 ))}
               </Marquee>
-            </div>
+            </div></Reveal>
           )
         })}
         {pop.node}

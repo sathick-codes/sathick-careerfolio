@@ -32,8 +32,14 @@ export default function Popover({ rect, width, onClose, onMaximize, children, la
   return (
     <div ref={ref} className="pop" role="dialog" aria-label={label} style={{ left, top, width: w }}>
       <div className="pop__bar">
-        <button className="dot dot--red" onClick={onClose} aria-label="Close" />
-        {onMaximize && <button className="dot dot--green" onClick={onMaximize} aria-label="Open full page" />}
+        <button className="dot dot--red" onClick={onClose} aria-label="Close">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 2.2l5.6 5.6M7.8 2.2L2.2 7.8" /></svg>
+        </button>
+        {onMaximize && (
+          <button className="dot dot--green" onClick={onMaximize} aria-label="Open full page">
+            <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.8" y="3.4" width="5.2" height="5" /><path d="M3.6 3.4V1.6h4.8v4.8H7" /></svg>
+          </button>
+        )}
       </div>
       <div className="pop__body">{children}</div>
     </div>

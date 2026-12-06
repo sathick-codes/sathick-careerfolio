@@ -28,7 +28,7 @@ export const personal = {
     'An active campus leader, he serves as President of the ASME BSACIST Student Section and has organised technical symposiums and industry and academia events. He aims to combine analytical engineering, CAD/CAE simulation and hands-on prototyping to build practical, sustainable engineering systems.',
   ],
   interests: [
-    'Aerospace structures & CubeSat mechanical design',
+    'Aerospace and Propulsion Engineering',
     'Fluid flow and thermal systems (CFD with ANSYS Fluent)',
     'CAD-driven product development (Creo, SolidWorks)',
     'Non-traditional machining and alloy behaviour (ECM)',

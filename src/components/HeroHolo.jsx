@@ -48,7 +48,6 @@ export default function HeroHolo() {
 
         {stage === 1 && (
           <>
-            <motion.span className="holo__beam" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.35] }} transition={{ duration: 2.1 }} />
             <motion.span className="holo__sweep" initial={{ top: '76%', opacity: 1 }} animate={{ top: '6%', opacity: [1, 1, 0] }} transition={{ duration: 2.1, ease: [0.4, 0, 0.2, 1] }} />
           </>
         )}
