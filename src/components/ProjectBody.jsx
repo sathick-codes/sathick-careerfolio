@@ -19,7 +19,7 @@ export default function ProjectBody({ p }) {
   const [lb, setLb] = useState(null)
   const figs = p.figures.filter((f) => f.section !== 'event')
   const items = figs.map((f) => ({ src: f.src, title: f.caption, subtitle: p.title }))
-  const figTitle = figs.some((f) => ['cad', 'analysis', 'solution', 'electronics'].includes(f.section)) ? 'Design and Analysis' : 'Prototype'
+  const figTitle = p.figTitle || (figs.some((f) => ['cad', 'analysis', 'solution', 'electronics'].includes(f.section)) ? 'Design and Analysis' : 'Prototype')
   return (
     <div className="pbody">
       <Sec title="Overview"><p>{p.overview}</p></Sec>
@@ -41,6 +41,8 @@ export default function ProjectBody({ p }) {
           </Marquee>
         </Sec>
       )}
+      {p.whatsNew && <Sec title="What is new in this portfolio"><List items={p.whatsNew} /></Sec>}
+      {p.why && <Sec title="Why I built this portfolio"><p>{p.why}</p></Sec>}
       <Sec title="Outcome"><p>{p.outcome}</p></Sec>
       <Sec title="My contribution"><p>{p.roleInText ? `As a ${p.role}, I ${p.contribution}` : p.contribution}</p></Sec>
       <Sec title="Skill set from this outcome">

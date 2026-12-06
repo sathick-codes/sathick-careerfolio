@@ -1,9 +1,10 @@
 export const experience = [
   {
     id: 'gt-solve',
+    start: '2026-06-23',
     org: 'GT Solve Private Limited',
     role: 'Project Intern, Engineering Team',
-    duration: '23 Jun to 30 Sep 2026',
+    duration: '23 JUN 2026 to 30 SEP 2026',
     place: 'Chennai',
     domain: 'EV components · Wire-harness design',
     summary:
@@ -20,9 +21,10 @@ export const experience = [
   },
   {
     id: 'skyline',
+    start: '2026-02-21',
     org: 'Skyline Space India Pvt. Ltd.',
     role: 'CubeSat Structures Intern (Project Trainee)',
-    duration: '21 Feb to 21 Mar 2026',
+    duration: '21 FEB 2026 to 21 MAR 2026',
     place: 'Coimbatore',
     domain: 'Aerospace structures · CubeSats',
     summary:
@@ -56,9 +58,10 @@ export const experience = [
   },
   {
     id: 'hyundai',
+    start: '2025-06-23',
     org: 'Hyundai Motor India Ltd.',
     role: 'Industrial Engineering Intern, Assembly Shop #2',
-    duration: '23 Jun to 9 Jul 2025',
+    duration: '23 JUN 2025 to 09 JUL 2025',
     place: 'Sriperumbudur',
     domain: 'Automotive ergonomics',
     summary:
@@ -74,9 +77,10 @@ export const experience = [
   },
   {
     id: 'rinex',
+    start: '2024-07-05',
     org: 'Rinex Technology',
     role: 'AutoCAD & MATLAB Intern',
-    duration: 'Jul 2024',
+    duration: '05 JUL 2024',
     place: 'Self-paced programme',
     domain: 'Engineering drawing',
     summary: 'Completed the self-paced AutoCAD with MATLAB programme with Grade A+; major project on orthographic projection and solid modelling.',

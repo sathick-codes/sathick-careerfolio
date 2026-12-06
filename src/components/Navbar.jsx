@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { GearPair } from './Gears'
+import { GearPair, meshB } from './Gears'
 import { personal } from '../data/personal'
 
 export const navItems = [
@@ -15,7 +15,28 @@ export const navItems = [
   { to: '/contact', label: 'Connect' },
 ]
 
+/** Phone menu gear: turns slowly all the time, spins fast when tapped. */
+function NavGear({ boost }) {
+  const a = useRef(null), b = useRef(null)
+  useEffect(() => {
+    let raf, ang = 0, speed = 0, last = performance.now()
+    const tick = (t) => {
+      const dt = (t - last) / 1000; last = t
+      speed = Math.max(0, speed - 900 * dt)
+      if (boost.current) { speed = 720; boost.current = false }
+      ang += (22 + speed) * dt
+      if (a.current) a.current.style.transform = `rotate(${ang}deg)`
+      if (b.current) b.current.style.transform = `rotate(${meshB(ang)}deg)`
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [boost])
+  return <GearPair size={44} refA={a} refB={b} />
+}
+
 export default function Navbar() {
+  const boost = useRef(false)
   const [open, setOpen] = useState(false)
   const [solid, setSolid] = useState(false)
   const { pathname, hash } = useLocation()
@@ -59,9 +80,9 @@ export default function Navbar() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => { boost.current = true; setOpen((o) => !o) }}
         >
-          <GearPair size={44} angle={open ? 270 : 0} transition="transform .75s cubic-bezier(.65,0,.25,1)" />
+          <NavGear boost={boost} />
         </button>
       </div>
 

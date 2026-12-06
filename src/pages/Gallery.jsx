@@ -33,7 +33,7 @@ export default function Gallery() {
   const [params, setParams] = useSearchParams()
   const open = (el, p) => {
     if (mobile) setStart(p.id)
-    else pop.open(el, <PostWindow post={p} />, { label: p.caption, maxW: 860 })
+    else pop.open(el, <PostWindow post={p} />, { label: p.caption, maxW: 950 })
   }
   useEffect(() => {
     const id = params.get('post')
@@ -42,7 +42,7 @@ export default function Gallery() {
     const t = setTimeout(() => {
       const el = document.getElementById(`tile-${id}`)
       if (mobile) setStart(id)
-      else if (el && pop.ref.current) pop.open(el, <PostWindow post={post} />, { label: post.caption, maxW: 860 })
+      else if (el && pop.ref.current) pop.open(el, <PostWindow post={post} />, { label: post.caption, maxW: 950 })
       setParams({}, { replace: true })
     }, 600)
     return () => clearTimeout(t)

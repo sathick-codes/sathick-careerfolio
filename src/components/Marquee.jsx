@@ -54,15 +54,15 @@ export default function Marquee({ children, speed = 0.45, reverse = false, alway
   const down = (e) => {
     if (e.pointerType !== 'mouse') return
     const s = st.current
-    s.down = true; s.x = e.clientX; s.sl = box.current.scrollLeft; s.moved = 0
-    box.current.setPointerCapture?.(e.pointerId)
+    s.down = true; s.x = e.clientX; s.sl = box.current.scrollLeft; s.moved = 0; s.id = e.pointerId; s.cap = false
   }
   const move = (e) => {
     const s = st.current
     if (!s.down) return
     const dx = e.clientX - s.x
     s.moved = Math.max(s.moved, Math.abs(dx))
-    box.current.scrollLeft = s.sl - dx
+    if (s.moved > 5 && !s.cap) { s.cap = true; box.current.setPointerCapture?.(s.id) }
+    if (s.moved > 5) box.current.scrollLeft = s.sl - dx
   }
   const up = () => { const s = st.current; if (s.down) { s.down = false; touch() } }
   const click = (e) => { if (st.current.moved > 6) { e.preventDefault(); e.stopPropagation(); st.current.moved = 0 } }

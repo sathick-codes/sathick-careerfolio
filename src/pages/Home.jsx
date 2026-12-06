@@ -50,7 +50,7 @@ export default function Home() {
           <p className="hero__lead">{personal.heroIntro}</p>
           <div className="hero__cta">
             <Link className="btn btn--primary" to="/projects">View projects <ArrowRight size={18} /></Link>
-            <Link className="btn" to="/contact">Connect me</Link>
+            <Link className="btn" to="/contact">Reach me</Link>
             <a className="btn btn--ghost" href={contact.resume} target="_blank" rel="noreferrer"><FileText size={17} /> Resume</a>
           </div>
         </div>

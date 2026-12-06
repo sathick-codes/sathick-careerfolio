@@ -7,7 +7,7 @@ import { PageHead } from '../components/ui'
 import { contact } from '../data/contact'
 
 const WA = '916381032845'
-const works = ['CAD', 'Simulation', 'Portfolio']
+const works = ['CAD', 'Simulation', 'Website']
 
 export default function Contact() {
   const [params] = useSearchParams()
@@ -36,12 +36,12 @@ export default function Contact() {
           <div className="contact__form">
             {hire ? (
               <>
-                <h3>I can do these works</h3>
-                <p className="contact__quote">CAD modelling, simulation studies and portfolio design with development. Pick one and tell me about it.</p>
+                <h3>You can hire me for your task</h3>
+                <p className="contact__quote">Whether it is CAD modelling, simulation testing, your website or portfolio building.</p>
               </>
             ) : (
               <>
-                <h3>You can message here</h3>
+                <h3>Let’s connect here</h3>
                 <p className="contact__quote">“Every great build begins with a simple hello.”</p>
               </>
             )}
@@ -53,7 +53,7 @@ export default function Contact() {
             ) : (
               <input aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="What is the subject?" />
             )}
-            <textarea aria-label="Message" value={msg} onChange={(e) => setMsg(e.target.value)} rows={4} placeholder={hire ? `Tell me what you need in ${work.toLowerCase()}` : 'Can you brief a little more?'} />
+            <textarea aria-label="Message" value={msg} onChange={(e) => setMsg(e.target.value)} rows={4} placeholder={hire ? 'Tell me a little about your task' : 'Can you brief a little more?'} />
             <div className="contact__actions">
               <a className="btn btn--primary" href={mail}><Mail size={17} /> Mail me</a>
               <a className="btn btn--wa" href={chat} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat with me</a>
