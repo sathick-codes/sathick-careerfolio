@@ -34,6 +34,7 @@ export const projects = [
     analysis: [],
     outcome: 'Selected among the Top 30 teams in India at the SolidWorks Aakruti Innovation Competition. The concept is being refined and scaled further.',
     contribution: "developed the mechanical, electronics and IoT concept and modelled it in SolidWorks with team MEDWorks.",
+    hire: { work: 'CAD', text: 'Need a CAD model like this for your own idea? Hire me.' },
     figures: [
       { src: A('bsafe', 'concept-sketch'), caption: 'Early design concept sketch', section: 'solution' },
       { src: A('bsafe', 'workflow'), caption: 'Fault detection and response flow', section: 'solution' },
@@ -70,6 +71,7 @@ export const projects = [
     analysis: [],
     outcome: 'Second place at Aerocrest\u201926 M.A.R.S., awarded on 25 March 2026.',
     contribution: "led the habitat design in Creo alongside the MATLAB calculations and site assessment with the four member team.",
+    hire: { work: 'CAD', text: 'Need a CAD design for your concept? Hire me.' },
     figures: [
       { src: A('mars', 'site-overview'), caption: 'Site overview', section: 'analysis' },
       { src: A('mars', 'habitat-cutaway'), caption: 'Habitat cutaway', section: 'cad' },
@@ -193,6 +195,7 @@ export const projects = [
     analysis: [],
     outcome: 'A foldable ergonomic massager concept, prototyped through CAD, material selection and 3D printing.',
     contribution: "led the team and prototyped the foldable concept through CAD, material selection and 3D printing.",
+    hire: { work: 'CAD', text: 'Need a CAD design for your product? Hire me.' },
     figures: [],
   },
   {
@@ -219,6 +222,7 @@ export const projects = [
     analysis: [],
     outcome: 'Completed with a certificate and a solid foundation in small satellite structures.',
     contribution: "modelled the CubeSat, studied larger frame scaling and reviewed the structural analysis workflow.",
+    hire: { work: 'CAD', text: 'Need a CAD model for a structure like this? Hire me.' },
     figures: [
       { src: A('skyline', 'cubesat-sizes'), caption: 'CubeSat unit sizes', section: 'cad' },
       { src: A('skyline', 'cad-1u'), caption: 'CubeSat frame in SolidWorks', section: 'cad' },
@@ -252,6 +256,7 @@ export const projects = [
     analysis: [],
     outcome: 'A complete analysis report with static and buckling results.',
     contribution: 'Set up, solved and interpreted both analyses and wrote the report.',
+    hire: { work: 'Simulation', text: 'Need an FEA simulation like this for your part? Hire me.' },
     figures: [
       { src: A('crane-hook', 'geometry'), caption: 'Crane hook geometry', section: 'cad' },
       { src: A('crane-hook', 'mesh'), caption: 'Meshed model', section: 'analysis' },
@@ -265,8 +270,8 @@ export const projects = [
   {
     id: 'portfolio',
     dir: 'portfolio',
-    title: 'Live Portfolio Products',
-    subtitle: 'Careerfolio and this portfolio',
+    title: 'Sathick Portfolio',
+    subtitle: 'The live portfolio and Careerfolio',
     category: 'Web Design, Freelance',
     status: 'Live product',
     period: '2026',
@@ -276,7 +281,7 @@ export const projects = [
     cover: A('portfolio', 'cover'),
     tools: ['React', 'Canva', 'Design'],
     skills: ['canva', 'ppt-video', 'word'],
-    overview: 'My own portfolios are live products. I am a design and simulation freelancer, and I can also build a customised portfolio for you in the same spirit as these.',
+    overview: 'Sathick Portfolio is the site you are viewing, and Careerfolio is the earlier one. I developed both, and I can develop a customised portfolio for you in the same spirit.',
     problem: 'Students and engineers often struggle to present their work in a clear, memorable way, and a plain document rarely shows the full story.',
     objectives: ['Present projects, skills and achievements in one place.', 'Keep the look clean, fast and easy to update.', 'Offer the same service to people who need it.'],
     solution: 'A multi page website with projects, skills, gallery, certificates and contact, designed around the person it represents. I can take the same approach for your portfolio, along with CAD models and simulation studies for your product.',
@@ -292,7 +297,8 @@ export const projects = [
       { src: A('portfolio', 'projects'), caption: 'Projects page', section: 'prototype' },
       { src: A('portfolio', 'certificates'), caption: 'Certificates page', section: 'prototype' },
     ],
-    link: { label: 'Open the earlier live portfolio', href: 'https://sathick-careerfolio.vercel.app/' },
+    links: [{ label: 'Open Sathick Portfolio', href: 'https://sadiq-portfolio.vercel.app/' }, { label: 'Open Careerfolio', href: 'https://sathick-careerfolio.vercel.app/' }],
+    hire: { work: 'Portfolio', text: 'Want a portfolio designed and developed like this for yourself? Hire me.' },
   },
 ]
 

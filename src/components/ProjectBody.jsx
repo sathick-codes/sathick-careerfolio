@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import Lightbox from './Lightbox'
 import Marquee from './Marquee'
+import { Link } from 'react-router-dom'
 import { Chip } from './ui'
 import { skillById } from '../data/skills'
 
@@ -45,6 +46,12 @@ export default function ProjectBody({ p }) {
       <Sec title="Skill set from this outcome">
         <div className="chips">{p.skills.map((s) => skillById[s] && <Chip key={s}>{skillById[s].name}</Chip>)}</div>
       </Sec>
+      {p.hire && (
+        <Sec title="Need something similar?">
+          <p>{p.hire.text}</p>
+          <Link className="btn btn--primary" to={`/contact?mode=hire&work=${p.hire.work}`}>Hire me</Link>
+        </Sec>
+      )}
       <AnimatePresence>{lb !== null && <Lightbox items={items} index={lb} onIndex={setLb} onClose={() => setLb(null)} />}</AnimatePresence>
     </div>
   )

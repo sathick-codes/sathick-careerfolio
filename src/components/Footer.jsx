@@ -22,8 +22,8 @@ export default function Footer() {
         </div>
       </div>
       <figure className="quote">
-        <blockquote>A scientific mind does not fear the unknown; It hunts it, studies it, and eventually understands it.</blockquote>
-        <figcaption><span>- My Inspiration</span><span>Dr. A. P. J. Abdul Kalam</span></figcaption>
+        <blockquote>A scientific mind does not fear the unknown;<br />It hunts it, studies it, and eventually understands it.</blockquote>
+        <figcaption>- Dr. A. P. J. Abdul Kalam</figcaption>
       </figure>
       <p className="footer__copy">© 2026 {personal.name} &nbsp;|&nbsp; Last updated: {personal.lastUpdated}</p>
     </footer>

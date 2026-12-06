@@ -532,3 +532,20 @@ main{min-height:100vh;padding-top:var(--nav)}
 .works{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .works legend{font-size:.85rem;color:var(--mu);margin-bottom:6px}
 @media(max-width:820px){.contactpage,.contact--home{grid-template-columns:1fr}}
+
+/* ---- revision 6 ---- */
+.quote{display:block;width:min(640px,100% - 40px);margin:0 auto;padding:26px 0 6px;text-align:left}
+.quote blockquote{margin:0;max-width:none;font-style:italic;text-align:left}
+.quote figcaption{display:block;width:auto;margin:10px 0 0;text-align:right;color:var(--cy)}
+.contactpage{align-items:stretch}
+.contactpane{grid-template-rows:auto 1fr;gap:16px}
+.contactpane .contact__form{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none}
+.contactpane .contact__form textarea{flex:1;min-height:110px}
+.contactpane .contact__actions{margin-top:auto}
+.contact__form input,.contact__form textarea{background:rgba(10,18,40,.7)}
+.contactpage .contact__list{margin-top:0}
+.contactpage>div:first-child{display:flex}
+.contactpage>div:first-child .contact__list{flex:1;grid-auto-rows:1fr}
+.contactpage>div:first-child .contact__list li{display:flex}
+.contactpage>div:first-child .contact__list a{flex:1}
+@media(max-width:820px){.contactpage>div:first-child .contact__list{grid-auto-rows:auto}}

@@ -47,7 +47,7 @@ export default function Home() {
           <ul className="hero__tags" aria-label="Focus areas">
             {personal.roles.map((r) => <li key={r}>{r}</li>)}
           </ul>
-          <p className="hero__lead">{personal.intro}</p>
+          <p className="hero__lead">{personal.heroIntro}</p>
           <div className="hero__cta">
             <Link className="btn btn--primary" to="/projects">View projects <ArrowRight size={18} /></Link>
             <Link className="btn" to="/contact">Connect me</Link>

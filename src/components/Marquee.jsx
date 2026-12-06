@@ -4,7 +4,7 @@ import { cloneElement, useEffect, useRef, useState } from 'react'
  * Slow endless right-to-left drift that the visitor can also drag left/right (mouse drag, touch swipe, trackpad).
  * Loops only when the content is wider than the row, otherwise it stays still.
  */
-export default function Marquee({ children, speed = 0.45 }) {
+export default function Marquee({ children, speed = 0.45, reverse = false, alwaysLoop = false }) {
   const items = Array.isArray(children) ? children : [children]
   const box = useRef(null)
   const set = useRef(null)
@@ -14,7 +14,7 @@ export default function Marquee({ children, speed = 0.45 }) {
   useEffect(() => {
     const m = () => {
       if (!box.current || !set.current) return
-      const need = set.current.scrollWidth > box.current.clientWidth + 6
+      const need = alwaysLoop || set.current.scrollWidth > box.current.clientWidth + 6
       setLoop((prev) => (prev === need ? prev : need))
     }
     m()
@@ -34,7 +34,7 @@ export default function Marquee({ children, speed = 0.45 }) {
     const tick = () => {
       const s = st.current, W = w()
       if (s.user || s.down) s.pos = el.scrollLeft
-      else if (!reduce) { s.pos += speed; el.scrollLeft = s.pos }
+      else if (!reduce) { s.pos += reverse ? -speed : speed; el.scrollLeft = s.pos }
       if (W > 0) {
         if (el.scrollLeft < W * 0.5) { el.scrollLeft += W; s.pos = el.scrollLeft }
         else if (el.scrollLeft >= W * 1.5 + 1) { el.scrollLeft -= W; s.pos = el.scrollLeft }
@@ -43,7 +43,7 @@ export default function Marquee({ children, speed = 0.45 }) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [loop, speed])
+  }, [loop, speed, reverse])
 
   const touch = () => {
     const s = st.current

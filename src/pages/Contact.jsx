@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Mail, MessageCircle } from 'lucide-react'
 import PageShell from '../components/PageShell'
 import { ContactList } from '../components/ContactSection'
@@ -9,10 +10,11 @@ const WA = '916381032845'
 const works = ['CAD', 'Simulation', 'Portfolio']
 
 export default function Contact() {
-  const [mode, setMode] = useState('connect') // connect | hire
+  const [params] = useSearchParams()
+  const [mode, setMode] = useState(params.get('mode') === 'hire' ? 'hire' : 'connect') // connect | hire
   const [name, setName] = useState('')
   const [subject, setSubject] = useState('')
-  const [work, setWork] = useState('CAD')
+  const [work, setWork] = useState(works.includes(params.get('work')) ? params.get('work') : 'CAD')
   const [msg, setMsg] = useState('')
 
   const hire = mode === 'hire'
@@ -32,18 +34,26 @@ export default function Contact() {
             <button role="tab" aria-selected={hire} className={`cbubble ${hire ? 'is-on' : ''}`} onClick={() => setMode('hire')}>Hire me</button>
           </div>
           <div className="contact__form">
-            <h3>{hire ? 'Tell me what you need' : 'You can message here'}</h3>
-            <p className="contact__quote">{hire ? '“Good work starts with a clear brief.”' : '“Every great build begins with a simple hello.”'}</p>
-            <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Name" /></label>
             {hire ? (
-              <fieldset className="works">
-                <legend>Work</legend>
-                {works.map((w) => <button type="button" key={w} className={`chipbtn ${work === w ? 'is-on' : ''}`} onClick={() => setWork(w)}>{w}</button>)}
-              </fieldset>
+              <>
+                <h3>I can do these works</h3>
+                <p className="contact__quote">CAD modelling, simulation studies and portfolio design with development. Pick one and tell me about it.</p>
+              </>
             ) : (
-              <label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" /></label>
+              <>
+                <h3>You can message here</h3>
+                <p className="contact__quote">“Every great build begins with a simple hello.”</p>
+              </>
             )}
-            <label>{hire ? `About your ${work.toLowerCase()} work` : 'Message'}<textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} placeholder={hire ? 'Write a little about it' : 'Type your message'} /></label>
+            <input aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Type your good name" />
+            {hire ? (
+              <div className="works" role="group" aria-label="Work">
+                {works.map((w) => <button type="button" key={w} className={`chipbtn ${work === w ? 'is-on' : ''}`} onClick={() => setWork(w)}>{w}</button>)}
+              </div>
+            ) : (
+              <input aria-label="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="What is the subject?" />
+            )}
+            <textarea aria-label="Message" value={msg} onChange={(e) => setMsg(e.target.value)} rows={4} placeholder={hire ? `Tell me what you need in ${work.toLowerCase()}` : 'Can you brief a little more?'} />
             <div className="contact__actions">
               <a className="btn btn--primary" href={mail}><Mail size={17} /> Mail me</a>
               <a className="btn btn--wa" href={chat} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat with me</a>

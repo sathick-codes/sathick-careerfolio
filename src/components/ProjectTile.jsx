@@ -27,7 +27,7 @@ export function ProjectWindow({ p }) {
       {p.role && <p className="pcard__role">Role: {p.role}</p>}
       <p className="muted">{p.subtitle}</p>
       <div className="chips"><Chip tone="status">{p.status}</Chip><Chip>{p.period}</Chip>{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
-      {p.link && <p style={{ marginTop: 12 }}><a className="textlink" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label} <ExternalLink size={15} /></a></p>}
+      {[...(p.link ? [p.link] : []), ...(p.links || [])].map((l) => <p key={l.href} style={{ marginTop: 10 }}><a className="textlink" href={l.href} target="_blank" rel="noreferrer">{l.label} <ExternalLink size={15} /></a></p>)}
       <ProjectBody p={p} />
     </div>
   )

@@ -5,10 +5,12 @@ export const personal = {
   title: 'Mechanical Engineer',
   siteTitle: 'Sathick A.S | Mechanical Engineer',
   tagline: 'A Curious Mechanical Engineer',
-  lastUpdated: '5 December 2026',
+  lastUpdated: '6 December 2026',
   roles: ['CAD & Design', 'CAE & Simulation', 'Aerospace Enthusiast', 'Prototyping'],
   summary:
     'Curious Mechanical Engineer driven by precision and innovation, mastering fluid flow, thermal systems and engineering design. Passionate about solving complex challenges through analytical thinking, creativity and multidisciplinary collaboration to develop efficient, sustainable and impactful engineering solutions.',
+  heroIntro:
+    'I am a freelancer in design and simulation. I turn ideas into clean CAD models, run FEA and CFD studies to test them, and develop portfolio websites like this one. Aerospace is my passion, and I love building things that work.',
   intro:
     'B.Tech Mechanical Engineering student at B.S. Abdur Rahman Crescent Institute of Science and Technology, Chennai, and President of the ASME BSACIST Student Section.',
   achievements: [

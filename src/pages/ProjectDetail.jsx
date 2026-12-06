@@ -27,7 +27,9 @@ export default function ProjectDetail() {
               <Chip>{p.period}</Chip>
               {p.tools.map((t) => <Chip key={t}>{t}</Chip>)}
             </div>
-            {p.link && <div className="hero__cta"><a className="btn btn--primary" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label} <ExternalLink size={16} /></a></div>}
+            {[...(p.link ? [p.link] : []), ...(p.links || [])].length > 0 && (
+              <div className="hero__cta">{[...(p.link ? [p.link] : []), ...(p.links || [])].map((l) => <a key={l.href} className="btn btn--primary" href={l.href} target="_blank" rel="noreferrer">{l.label} <ExternalLink size={16} /></a>)}</div>
+            )}
           </div>
           <div className="phero__img"><img src={p.cover} alt={`${p.title} cover`} /></div>
         </header>
