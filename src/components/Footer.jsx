@@ -25,7 +25,11 @@ export default function Footer() {
         <blockquote>A scientific mind does not fear the unknown;<br />It hunts it, studies it, and eventually understands it.</blockquote>
         <figcaption>- Dr. A. P. J. Abdul Kalam</figcaption>
       </figure>
-      <p className="footer__copy"><span>Last updated: {personal.lastUpdated}</span><span>{personal.name} 2026 · Chennai, India</span></p>
+      <div className="footer__copy wrap">
+        <span>© 2026 {personal.name}</span>
+        <span>Last updated: {personal.lastUpdated}</span>
+        <span>Chennai, India</span>
+      </div>
     </footer>
   )
 }

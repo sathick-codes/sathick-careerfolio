@@ -41,7 +41,7 @@ export default function ProjectBody({ p }) {
           </Marquee>
         </Sec>
       )}
-      {p.whatsNew && <Sec title="What is new in this portfolio"><List items={p.whatsNew} /></Sec>}
+      {p.whatsNew && <Sec title="Careerfolio and this portfolio compared"><List items={p.whatsNew} /></Sec>}
       {p.why && <Sec title="Why I built this portfolio"><p>{p.why}</p></Sec>}
       <Sec title="Outcome"><p>{p.outcome}</p></Sec>
       <Sec title="My contribution"><p>{p.roleInText ? `As a ${p.role}, I ${p.contribution}` : p.contribution}</p></Sec>

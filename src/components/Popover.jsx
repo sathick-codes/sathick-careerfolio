@@ -7,7 +7,7 @@ import { motion } from 'framer-motion'
  * rect = {x,y,w,h} of the tapped item relative to the host (position: relative) element.
  * onMaximize (optional) adds the green control.
  */
-export default function Popover({ rect, width, onClose, onMaximize, children, label, maxW = 460 }) {
+export default function Popover({ rect, width, onClose, onMaximize, children, label, maxW = 460, closeRight = false }) {
   const ref = useRef(null)
   const body = useRef(null)
 
@@ -52,7 +52,7 @@ export default function Popover({ rect, width, onClose, onMaximize, children, la
       exit={{ opacity: 0, scale: 0.95, y: 8 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="pop__bar">
+      <div className={`pop__bar ${closeRight ? "pop__bar--r" : ""}`}>
         <button className="dot dot--red" onClick={onClose} aria-label="Close">
           <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 2.2l5.6 5.6M7.8 2.2L2.2 7.8" /></svg>
         </button>

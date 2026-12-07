@@ -5,6 +5,7 @@ import Timeline from '../components/Timeline'
 import { Chip, PageHead } from '../components/ui'
 import { usePop } from '../hooks/usePop'
 import { experience } from '../data/experience'
+import { education, learning } from '../data/education'
 import { skillById } from '../data/skills'
 import { projectById } from '../data/projects'
 
@@ -36,16 +37,22 @@ export default function Experience() {
   const asme = experience.find((e) => e.id === 'asme')
   return (
     <PageShell title="Experience">
-      <PageHead kicker="Experience and Education" title="Experience and Education" />
-      <section className="wrap" ref={pop.ref} style={{ position: 'relative', paddingBottom: pop.isOpen ? 520 : 0 }} id="education">
+      <PageHead kicker="Experience" title="Experience" />
+      <section className="wrap" ref={pop.ref} style={{ position: 'relative', paddingBottom: pop.isOpen ? 520 : 0 }}>
         <Timeline onOpen={openFor} />
-        <div className="tlextra">
-          <button className="tlcard" onClick={(ev) => openFor(asme, ev.currentTarget)}>
-            <time>{asme.duration}</time>
-            <strong>{asme.role}</strong>
-            <span>{asme.org}</span>
-          </button>
-        </div>
+        <h2 className="sechead" id="education">Education</h2>
+        <ul className="cards3">
+          {[...education, learning].map((e, i) => (
+            <li key={e.id}>
+              <div className="icard icard--static" style={{ '--fd': `${6 + i}s`, '--fl': `${-i}s` }}>
+                <span className="icard__dur">{e.duration}</span>
+                <h3>{e.degree}</h3>
+                <span className="icard__org">{e.institution}</span>
+                <p>{e.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
         {pop.node}
       </section>
     </PageShell>

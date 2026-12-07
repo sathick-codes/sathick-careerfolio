@@ -1,6 +1,7 @@
 export const experience = [
   {
     id: 'gt-solve',
+    icon: 'cable',
     start: '2026-06-23',
     org: 'GT Solve Private Limited',
     role: 'Project Intern, Engineering Team',
@@ -21,6 +22,7 @@ export const experience = [
   },
   {
     id: 'skyline',
+    icon: 'satellite',
     start: '2026-02-21',
     org: 'Skyline Space India Pvt. Ltd.',
     role: 'CubeSat Structures Intern (Project Trainee)',
@@ -40,6 +42,9 @@ export const experience = [
   },
   {
     id: 'asme',
+    icon: 'users',
+    start: '2026-05-01',
+    startLabel: 'MAY 2026',
     org: 'ASME BSACIST Student Section',
     role: 'President',
     duration: 'Current',
@@ -58,6 +63,7 @@ export const experience = [
   },
   {
     id: 'hyundai',
+    icon: 'car',
     start: '2025-06-23',
     org: 'Hyundai Motor India Ltd.',
     role: 'Industrial Engineering Intern, Assembly Shop #2',
@@ -77,6 +83,7 @@ export const experience = [
   },
   {
     id: 'rinex',
+    icon: 'pen',
     start: '2024-07-05',
     org: 'Rinex Technology',
     role: 'AutoCAD & MATLAB Intern',

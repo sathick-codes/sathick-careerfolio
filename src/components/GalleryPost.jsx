@@ -27,14 +27,13 @@ export function Carousel({ post }) {
       <div className="post__media">
         <div className="post__track" ref={track} onScroll={onScroll}>
           {post.images.map((f, k) => (
-            <div className="post__slide" key={f}><img src={galleryPath(f)} alt={`${post.caption} (${k + 1} of ${n})`} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" /></div>
+            <div className="post__slide" key={f}><div className="post__frame"><img src={galleryPath(f)} alt={`${post.caption} (${k + 1} of ${n})`} loading={k < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />{n > 1 && <span className="post__count">{k + 1}/{n}</span>}</div></div>
           ))}
         </div>
         {n > 1 && (
           <>
             {i > 0 && <button className="post__nav post__nav--l" onClick={() => go(-1)} aria-label="Previous photo"><ChevronLeft size={20} /></button>}
             {i < n - 1 && <button className="post__nav post__nav--r" onClick={() => go(1)} aria-label="Next photo"><ChevronRight size={20} /></button>}
-            <span className="post__count">{i + 1}/{n}</span>
           </>
         )}
       </div>

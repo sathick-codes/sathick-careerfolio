@@ -22,7 +22,7 @@ export function usePop() {
   const node = (
     <AnimatePresence>
       {st && (
-        <Popover key={st.rect.x + ':' + st.rect.y + ':' + (st.opts.label || '')} rect={st.rect} width={W} onClose={close} onMaximize={st.opts.onMaximize} label={st.opts.label} maxW={st.opts.maxW}>
+        <Popover key={st.rect.x + ':' + st.rect.y + ':' + (st.opts.label || '')} rect={st.rect} width={W} onClose={close} onMaximize={st.opts.onMaximize} label={st.opts.label} maxW={st.opts.maxW} closeRight={st.opts.closeRight}>
           {st.content}
         </Popover>
       )}
