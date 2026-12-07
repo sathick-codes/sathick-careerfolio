@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import PageShell from '../components/PageShell'
 import Timeline from '../components/Timeline'
+import PageShell from '../components/PageShell'
 import { Chip, PageHead } from '../components/ui'
 import { usePop } from '../hooks/usePop'
 import { experience } from '../data/experience'
@@ -30,7 +30,7 @@ export default function Experience() {
   useEffect(() => {
     if (loc.state?.open) {
       const e = experience.find((x) => x.id === loc.state.open)
-      const t = setTimeout(() => { const el = document.getElementById(`tl-${loc.state.open}`) || document.querySelector('.tlcard--l, .tlm button'); if (e && el && pop.ref.current) openFor(e, el) }, 700)
+      const t = setTimeout(() => { const el = document.querySelector('.tlbox, .tlm button'); if (e && el && pop.ref.current) openFor(e, el) }, 700)
       return () => clearTimeout(t)
     }
   }, [loc.state])

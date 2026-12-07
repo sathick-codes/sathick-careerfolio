@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Cable, Car, PenTool, Satellite, Users } from 'lucide-react'
 import { useWidth } from '../hooks/useSize'
 import { experience } from '../data/experience'
@@ -38,29 +39,52 @@ export default function Timeline({ onOpen }) {
     )
   }
 
-  const H = 440, cy = H / 2
-  const y = (x) => cy + 9 * Math.sin(x * Math.PI * 3.2)
-  const pts = []
-  for (let px = 0; px <= W; px += 8) pts.push(`${px},${y(px / W).toFixed(1)}`)
+  return <WaveMap items={items} xs={xs} W={W} refEl={ref} onOpen={onOpen} />
+}
+
+const H = 460, CY = H / 2, R = 20, GAP = 96, A = 13, K = 0.0085, OMEGA = 0.55
+
+/** Straight axis that waves slowly; each icon, connector and box rides the wave together. */
+function WaveMap({ items, xs, W, refEl, onOpen }) {
+  const path = useRef(null)
+  const units = useRef([])
+  useEffect(() => {
+    if (!W) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf, t0 = performance.now()
+    const tick = (now) => {
+      const t = reduce ? 0 : (now - t0) / 1000
+      const amp = reduce ? 0 : A
+      const y = (x) => amp * Math.sin(K * x - OMEGA * t)
+      if (path.current) {
+        let dd = ''
+        for (let x = 0; x <= W; x += 8) dd += `${x ? 'L' : 'M'}${x},${(CY + y(x)).toFixed(2)} `
+        path.current.setAttribute('d', dd)
+      }
+      items.forEach((_, i) => { const el = units.current[i]; if (el) el.style.transform = `translateY(${y(xs[i] * W).toFixed(2)}px)` })
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [W, items, xs])
+
   return (
-    <div ref={ref} className="tlmap" style={{ height: H }}>
+    <div ref={refEl} className="tlmap" style={{ height: H }}>
       {W > 0 && (
         <>
           <svg width={W} height={H} aria-hidden="true">
             <defs><linearGradient id="tlh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3a6bff" /><stop offset="1" stopColor="#3fd8ff" /></linearGradient></defs>
-            <path d={'M' + pts.join(' L')} fill="none" stroke="url(#tlh)" strokeWidth="3" strokeLinecap="round" />
-            {items.map((e, i) => {
-              const px = xs[i] * W, py = y(xs[i]), up = i % 2 === 0
-              return <line key={e.id} x1={px} y1={py + (up ? -26 : 26)} x2={px} y2={up ? cy - 92 : cy + 92} stroke="rgba(63,216,255,.55)" strokeWidth="1.5" />
-            })}
+            <path ref={path} fill="none" stroke="url(#tlh)" strokeWidth="3" strokeLinecap="round" />
           </svg>
           {items.map((e, i) => {
             const Ic = ICONS[e.icon] || Users
-            const px = xs[i] * W, py = y(xs[i]), up = i % 2 === 0
+            const px = xs[i] * W, up = i % 2 === 0
+            const left = Math.max(4, Math.min(W - 232, px - 114))
             return (
-              <div key={e.id}>
-                <span className="tldot" style={{ left: px - 20, top: py - 20 }}><Ic size={18} /></span>
-                <button className="tlbox" style={{ left: Math.max(4, Math.min(W - 232, px - 114)), top: up ? cy - 92 - 112 : cy + 92 }} onClick={(ev) => onOpen(e, ev.currentTarget)}>
+              <div key={e.id} className="tlunit" ref={(n) => (units.current[i] = n)}>
+                <span className="tldot" style={{ left: px - R, top: CY - R }}><Ic size={18} /></span>
+                <span className="tlstem" style={{ left: px - 0.75, top: up ? CY - GAP : CY + R, height: up ? GAP - R : GAP - R }} />
+                <button className="tlbox" style={up ? { left, bottom: H - (CY - GAP) } : { left, top: CY + GAP }} onClick={(ev) => onOpen(e, ev.currentTarget)}>
                   <time>{label(e)}</time><strong>{e.role}</strong><span>{e.org}</span>
                 </button>
               </div>

@@ -603,3 +603,20 @@ main{min-height:100vh;padding-top:var(--nav)}
 .tlm li{padding-left:6px}
 .tlm__ic{position:absolute;left:-36px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--cy);color:var(--cy)}
 .tlm li::before{display:none}
+
+/* ---- revision 9 ---- */
+.footer__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:left;gap:18px}
+.footer__nav{justify-content:center}
+.footer__social{justify-content:flex-end}
+@media(max-width:820px){.footer__inner{grid-template-columns:1fr;justify-items:center;text-align:center}.footer__social{justify-content:center}}
+.contact__quote{min-height:3.1em}
+.works{min-height:52px}
+.contactpane .contact__form h3{min-height:1.5em}
+
+/* ---- revision 10: wave timeline ---- */
+.tlmap{overflow:visible}
+.tlunit{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.tlunit>*{pointer-events:auto}
+.tldot{display:grid;place-items:center;line-height:0}
+.tldot svg{display:block;position:static!important;width:18px;height:18px}
+.tlstem{position:absolute;width:1.5px;background:rgba(63,216,255,.7);pointer-events:none!important}

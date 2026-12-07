@@ -75,6 +75,10 @@ export const skills = [
     details: ['Presents technical content through clear visual communication.', 'Develops event posters, project presentations and promotional videos.', 'Built project presentations such as the Aakruti competition submission.'],
     projects: ['b-safe-lv'], experience: [], certs: [21] },
 
+  { id: 'coding', name: 'Coding', pct: null, cat: 'digital', logo: L('coding'),
+    headline: 'Web coding for portfolios and engineering tools.',
+    details: ['HTML, CSS and JavaScript for clean, responsive pages.', 'React with Vite for multi page sites.', 'Git, GitHub and Vercel to publish and update.', 'Built with the help of Antigravity, an AI assisted coding tool.'],
+    projects: ['portfolio', 'ecm-alloy-intelligence'], experience: [], certs: [] },
   { id: 'leadership', name: 'Leadership (ASME)', pct: null, cat: 'pro', logo: L('asme'),
     headline: 'President of the ASME BSACIST Student Section.',
     details: ['Leads technical teams and coordinates project responsibilities.', 'Represents ASME BSACIST as President.', 'Supports team execution, event planning and organisational activities.'],
