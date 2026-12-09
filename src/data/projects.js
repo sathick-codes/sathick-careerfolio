@@ -4,6 +4,7 @@ const A = (dir, f) => `/assets/projects/${dir}/${f}.webp`
 export const projects = [
   {
     id: 'b-safe-lv',
+    tags: ["CAD", "IoT"],
     dir: 'bsafe',
     role: "Team Lead and Design Engineer",
     roleInText: true,
@@ -48,6 +49,7 @@ export const projects = [
   },
   {
     id: 'mars-habitat',
+    tags: ["CAD"],
     dir: 'mars',
     role: "Design Lead and Co-lead",
     roleInText: true,
@@ -89,6 +91,7 @@ export const projects = [
   },
   {
     id: 'ecm-alloy-intelligence',
+    tags: ["Coding"],
     dir: 'ecm',
     role: "Team Lead and Developing Engineer",
     roleInText: true,
@@ -123,6 +126,7 @@ export const projects = [
   },
   {
     id: 'tesla-bladeless-turbine',
+    tags: ["Prototyping"],
     dir: 'tesla',
     role: "Fabrication Engineer",
     roleInText: true,
@@ -149,6 +153,7 @@ export const projects = [
   },
   {
     id: 'ridefar',
+    tags: ["IoT", "Prototyping"],
     dir: 'ridefar',
     role: "Developing Assistant and Advisor",
     roleInText: true,
@@ -175,6 +180,7 @@ export const projects = [
   },
   {
     id: 'comfeasy',
+    tags: ["CAD", "Prototyping"],
     dir: 'comfeasy',
     role: "Team Lead and Design Engineer",
     roleInText: true,
@@ -202,6 +208,7 @@ export const projects = [
   },
   {
     id: 'cubesat-structures',
+    tags: ["CAD", "CAE"],
     dir: 'skyline',
     role: "Project Trainee",
     roleInText: true,
@@ -236,6 +243,7 @@ export const projects = [
   },
   {
     id: 'crane-hook-analysis',
+    tags: ["CAE"],
     dir: 'crane-hook',
     role: "Project Based Learning for FEA",
     roleInText: false,
@@ -271,6 +279,7 @@ export const projects = [
   },
   {
     id: 'portfolio',
+    tags: ["Coding"],
     dir: 'portfolio',
     title: 'My Old Portfolio',
     subtitle: 'My earlier portfolio website',

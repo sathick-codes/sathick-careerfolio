@@ -620,3 +620,28 @@ main{min-height:100vh;padding-top:var(--nav)}
 .tldot{display:grid;place-items:center;line-height:0}
 .tldot svg{display:block;position:static!important;width:18px;height:18px}
 .tlstem{position:absolute;width:1.5px;background:rgba(63,216,255,.7);pointer-events:none!important}
+
+/* ---- revision 11 ---- */
+.bubble{display:block}
+.bubble__disc{position:absolute}
+.bubble__disc--pill{inset:0;border-radius:999px;display:grid;place-items:center}
+.bubble__word{font:600 .72rem var(--f-h);white-space:nowrap;padding:0 14px}
+.bubble__disc:not(.bubble__disc--pill){border-radius:50%;display:grid;place-items:center}
+.bubble__name{left:0;right:0;text-align:center;margin:0}
+/* experience vertical line (phone) */
+.tlv{position:relative;display:grid;gap:14px;padding:6px 0 6px}
+.tlv::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#3a6bff,#3fd8ff)}
+.tlv__row{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:12px;position:relative}
+.tlv__dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#04070f;border:2px solid var(--cy);color:var(--cy);justify-self:start;position:relative;z-index:1;box-shadow:0 0 14px rgba(63,216,255,.45)}
+.tlv__dot svg{display:block}
+.tlv .tlbox{position:static;width:auto}
+@media(max-width:820px){
+  .contactpage{display:flex;flex-direction:column;gap:18px}
+  .contactpage>div:first-child{order:2}
+  .contactpane{order:1;gap:12px}
+  .contactpane .contact__form textarea{min-height:84px}
+  .contact__quote{min-height:0}
+  .cbubble{padding:11px 16px}
+}
+.contactpane .contact__form{gap:10px}
+.contactpane .contact__form textarea{min-height:90px}

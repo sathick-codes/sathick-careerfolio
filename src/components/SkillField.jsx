@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useWidth } from '../hooks/useSize'
@@ -12,23 +12,39 @@ import { Bar } from './Count'
 
 const rnd = (a, b) => a + Math.random() * (b - a)
 
-// Best-candidate sampling: random, well spread, never overlapping, kept clear of the centre logo.
-export function layoutBubbles(n, W, H, r, centerR) {
-  const pts = []
-  const cx = W / 2, cy = H / 2
-  const pad = r + 6
-  for (let i = 0; i < n; i++) {
-    let best = null, bestD = -1
-    for (let k = 0; k < 60; k++) {
-      const x = rnd(pad, W - pad), y = rnd(pad, H - pad)
-      let d = Math.hypot(x - cx, y - cy) - (centerR + r + 16)
-      if (d < 0) continue
-      for (const p of pts) d = Math.min(d, Math.hypot(x - p.x, y - p.y) - 2 * r)
-      if (d > bestD) { bestD = d; best = { x, y } }
+// Random scatter that can never overlap: rectangles (logo + label, or a word pill) keep a clear gap.
+function sizeOf(sk, D) {
+  if (sk.logo) return { w: Math.max(D, sk.name.length * 6.4 + 10), h: D + 20, disc: D }
+  return { w: Math.min(210, Math.max(D + 10, sk.name.length * 8.6 + 36)), h: 46, disc: 0 }
+}
+export function layoutRects(sizes, W, H, centerR, gap = 16) {
+  const cx = W / 2, cy = H / 2, placed = []
+  const order = sizes.map((_, i) => i).sort((a, b) => sizes[b].w * sizes[b].h - sizes[a].w * sizes[a].h)
+  const res = new Array(sizes.length)
+  for (const i of order) {
+    const { w, h } = sizes[i]
+    let best = null, bestG = -1e9
+    for (let k = 0; k < 140; k++) {
+      const x = rnd(w / 2 + 6, W - w / 2 - 6), y = rnd(h / 2 + 6, H - h / 2 - 6)
+      const nx = Math.max(x - w / 2, Math.min(cx, x + w / 2)), ny = Math.max(y - h / 2, Math.min(cy, y + h / 2))
+      if (Math.hypot(nx - cx, ny - cy) < centerR + 18) continue
+      let g = 1e9
+      for (const q of placed) g = Math.min(g, Math.max(Math.abs(x - q.x) - (w + q.w) / 2, Math.abs(y - q.y) - (h + q.h) / 2))
+      if (g > bestG) { bestG = g; best = { x, y } }
     }
-    pts.push(best || { x: rnd(pad, W - pad), y: rnd(pad, H - pad) })
+    if (!best || bestG < gap) return null
+    placed.push({ ...best, w, h }); res[i] = best
   }
-  return pts
+  return res
+}
+export function planField(W, D, centerR, startH) {
+  const sizes = skills.map((sk) => sizeOf(sk, D))
+  let H = startH
+  for (let t = 0; t < 30; t++, H += 60) {
+    const pos = layoutRects(sizes, W, H, centerR)
+    if (pos) return { H, items: pos.map((p, i) => ({ ...p, ...sizes[i], dur: rnd(5.5, 9.5), delay: -rnd(0, 8), dx: rnd(-5, 5), dy: rnd(4, 8) })) }
+  }
+  return { H, items: sizes.map((sz, i) => ({ x: W / 2, y: 60 + i * 60, ...sz, dur: 7, delay: 0, dx: 0, dy: 0 })) }
 }
 
 function SkillCard({ s }) {
@@ -55,17 +71,16 @@ function SkillCard({ s }) {
 export default function SkillField({ onPick, activeCat, openId }) {
   const [ref, W] = useWidth()
   const mobile = W > 0 && W < 620
-  const D = mobile ? 64 : W < 980 ? 78 : 88
-  const centerR = mobile ? 54 : 78
-  const n = skills.length
-  const H = mobile ? Math.max(700, Math.ceil((n * (D + 30) * (D + 30) * 2.2) / Math.max(W, 320))) : W < 980 ? 700 : 640
-  const seed = useRef(Math.random())
-  const pts = useMemo(() => (W ? layoutBubbles(n, W, H, D / 2 + 9, centerR) : []), [W, H, D, centerR, n, seed.current])
+  const D = mobile ? 62 : W < 980 ? 76 : 86
+  const centerR = mobile ? 52 : 76
+  const startH = mobile ? 760 : W < 980 ? 660 : 600
+  const plan = useMemo(() => (W ? planField(W, D, centerR, startH) : { H: startH, items: [] }), [W, D, centerR, startH])
+  const { H, items } = plan
   const openIdx = skills.findIndex((s) => s.id === openId)
-  const open = openIdx >= 0 && pts[openIdx] ? { s: skills[openIdx], p: pts[openIdx] } : null
+  const open = openIdx >= 0 && items[openIdx] ? { s: skills[openIdx], b: items[openIdx] } : null
 
   return (
-    <div className="fieldwrap" ref={ref} style={{ minHeight: open ? Math.max(H, open.p.y + 640) : H }}>
+    <div className="fieldwrap" ref={ref} style={{ minHeight: open ? Math.max(H, open.b.y + 640) : H }}>
       <div className="field" style={{ height: H }}>
         <svg className="field__rings" width="100%" height="100%" aria-hidden="true">
           {[1.45, 2.3, 3.3].map((k) => <circle key={k} cx="50%" cy="50%" r={centerR * k} />)}
@@ -73,7 +88,7 @@ export default function SkillField({ onPick, activeCat, openId }) {
         <Link to="/about" className="field__core" style={{ width: centerR * 2, height: centerR * 2 }} aria-label="About Sathick A.S">
           <img src="/favicon.png" alt="Sathick A.S logo" />
         </Link>
-        {pts.map((p, i) => {
+        {items.map((b, i) => {
           const s = skills[i]
           const dim = activeCat && activeCat !== s.cat
           return (
@@ -81,27 +96,31 @@ export default function SkillField({ onPick, activeCat, openId }) {
               key={s.id}
               type="button"
               className={`bubble ${s.logo ? '' : 'bubble--word'} ${dim ? 'is-dim' : ''} ${openId === s.id ? 'is-active' : ''}`}
-              style={{ left: p.x - D / 2, top: p.y - D / 2, width: D, height: D, '--dur': `${rnd(5.5, 9.5)}s`, '--delay': `${-rnd(0, 8)}s`, '--dx': `${rnd(-7, 7)}px`, '--dy': `${rnd(5, 11)}px` }}
+              style={{ left: b.x - b.w / 2, top: b.y - b.h / 2, width: b.w, height: b.h, '--dur': `${b.dur}s`, '--delay': `${b.delay}s`, '--dx': `${b.dx}px`, '--dy': `${b.dy}px` }}
               initial={{ opacity: 0, scale: 0.3 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15 + i * 0.05, type: 'spring', stiffness: 200, damping: 16 }}
               onClick={() => onPick(openId === s.id ? null : s.id)}
               aria-label={s.name}
             >
-              <span className="bubble__disc">
-                {s.logo ? <img src={s.logo} alt="" draggable="false" /> : <span className="bubble__word">{s.name}</span>}
-              </span>
-              {s.logo && <span className="bubble__name">{s.name}</span>}
+              {s.logo ? (
+                <>
+                  <span className="bubble__disc" style={{ width: b.disc, height: b.disc, left: (b.w - b.disc) / 2, top: 0, right: 'auto', bottom: 'auto' }}><img src={s.logo} alt="" draggable="false" /></span>
+                  <span className="bubble__name" style={{ top: b.disc + 3 }}>{s.name}</span>
+                </>
+              ) : (
+                <span className="bubble__disc bubble__disc--pill"><span className="bubble__word">{s.name}</span></span>
+              )}
             </motion.button>
           )
         })}
       </div>
       <AnimatePresence>
-      {open && (
-        <Popover key={open.s.id} rect={{ x: open.p.x - D / 2, y: open.p.y - D / 2, w: D, h: D }} width={W} onClose={() => onPick(null)} label={open.s.name}>
-          <SkillCard s={open.s} />
-        </Popover>
-      )}
+        {open && (
+          <Popover key={open.s.id} rect={{ x: open.b.x - open.b.w / 2, y: open.b.y - open.b.h / 2, w: open.b.w, h: open.b.h }} width={W} onClose={() => onPick(null)} label={open.s.name}>
+            <SkillCard s={open.s} />
+          </Popover>
+        )}
       </AnimatePresence>
     </div>
   )

@@ -19,33 +19,29 @@ export default function Timeline({ onOpen }) {
   const total = raw[raw.length - 1] || 1
   const xs = raw.map((r) => 0.1 + (r / total) * 0.8)
 
-  if (W && W < 760) {
-    return (
-      <div ref={ref} className="tlm">
-        <ol>
-          {[...items].reverse().map((e) => {
-            const Ic = ICONS[e.icon] || Users
-            return (
-              <li key={e.id}>
-                <span className="tlm__ic"><Ic size={15} /></span>
-                <button onClick={(ev) => onOpen(e, ev.currentTarget)}>
-                  <time>{label(e)}</time><strong>{e.role}</strong><span>{e.org}</span>
-                </button>
-              </li>
-            )
-          })}
-        </ol>
+  const mobileList = (
+      <div className="tlv">
+        {[...items].reverse().map((e) => {
+          const Ic = ICONS[e.icon] || Users
+          return (
+            <div className="tlv__row" key={e.id}>
+              <span className="tlv__dot"><Ic size={18} /></span>
+              <button className="tlbox" onClick={(ev) => onOpen(e, ev.currentTarget)}>
+                <time>{label(e)}</time><strong>{e.role}</strong><span>{e.org}</span>
+              </button>
+            </div>
+          )
+        })}
       </div>
-    )
-  }
+  )
 
-  return <WaveMap items={items} xs={xs} W={W} refEl={ref} onOpen={onOpen} />
+  return <div ref={ref} className="tlroot">{W > 0 && (W < 760 ? mobileList : <WaveMap items={items} xs={xs} W={W} onOpen={onOpen} />)}</div>
 }
 
 const H = 460, CY = H / 2, R = 20, GAP = 96, A = 13, K = 0.0085, OMEGA = 0.55
 
 /** Straight axis that waves slowly; each icon, connector and box rides the wave together. */
-function WaveMap({ items, xs, W, refEl, onOpen }) {
+function WaveMap({ items, xs, W, onOpen }) {
   const path = useRef(null)
   const units = useRef([])
   useEffect(() => {
@@ -69,7 +65,7 @@ function WaveMap({ items, xs, W, refEl, onOpen }) {
   }, [W, items, xs])
 
   return (
-    <div ref={refEl} className="tlmap" style={{ height: H }}>
+    <div className="tlmap" style={{ height: H }}>
       {W > 0 && (
         <>
           <svg width={W} height={H} aria-hidden="true">

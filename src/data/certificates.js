@@ -1,4 +1,4 @@
-// Certificates, 24 in total. Add a new entry + image in /public/assets/certificates/ to extend.
+// Certificates, 25 in total. Add a new entry + image in /public/assets/certificates/ to extend.
 const C = (n) => `/assets/certificates/cert-${String(n).padStart(2, '0')}.webp`
 const mk = (n, o) => ({ id: n, image: C(n), ...o })
 
@@ -27,4 +27,5 @@ export const certificates = [
   mk(22, { w: 1500, h: 1061, title: 'E-Business, NPTEL Elite', issuer: 'NPTEL, IIT Kharagpur', date: 'Jul to Oct 2026', type: 'Course', desc: 'Twelve week NPTEL online course on E-Business, completed with an Elite certificate and a consolidated score of 70%.', link: null }),
   mk(23, { w: 1280, h: 883, title: 'Mecha Rush 26, Technical Events Overall Co-ordinator', issuer: 'Dept. of Mechanical Engineering, B.S. Abdur Rahman Crescent Institute', date: '07 APR 2026', type: 'Event', desc: 'Certificate of appreciation for the coordination and efforts that ensured the smooth execution of the national level technical symposium Mecha Rush 26.', link: { gallery: 'mecharush' } }),
   mk(24, { w: 1500, h: 1061, title: 'AAKRUTI Innovation Competition 2026, Participation', issuer: 'Dassault Systèmes SOLIDWORKS', date: '2026', type: 'Event', desc: 'Participation in the AAKRUTI Innovation Competition 2026 design contest, the SOLIDWORKS worldwide product design contest.', link: { project: 'b-safe-lv' } }),
+  mk(25, { w: 1500, h: 1159, title: 'ASME Student Membership', issuer: 'The American Society of Mechanical Engineers', date: '2026', type: 'Membership', desc: 'Elected as a Student member of the American Society of Mechanical Engineers, with all the privileges granted by the Constitution of the Society.', link: { experience: 'asme' } }),
 ]
